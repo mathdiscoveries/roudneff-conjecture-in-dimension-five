@@ -1,0 +1,363 @@
+{
+  "schema_version": 2,
+  "discipline": "pure-math",
+  "sources_sha256": "398e95abaa6323dad9bbb0dbdaf2cbcce18edda53decb9f6b0d3a3da99999410",
+  "scope": {
+    "axiom_reports": 573,
+    "specification_definitions": 26,
+    "compared_theorems": 23,
+    "supporting": 550,
+    "note": "Verify.lean queries 23 compared theorems and 550 supporting declarations. The 26 definition comparisons comprise 24 authored definitions and two structure constructors. The receipt separately lists 202 trusted definition entries. Helpers and definitions need not have standalone axiom queries. C1–C15 give 21 theorem rows after splitting C6, C7 and C14. S1 and S2 cover the two real-vector bridges."
+  },
+  "claims": [
+    {
+      "id": "C1",
+      "claim_id": "C1",
+      "is_main": true,
+      "informal_statement": "Let 2 ≤ d ≤ 5 and n ≥ d + 1. Every arrangement of n\npseudohyperplanes in P^d, simple or not, has at most C_d(n) complete cells,\nand an arrangement with exactly C_d(n) complete cells is isomorphic to the\ncyclic arrangement.",
+      "lean_theorem": "RoudneffConjectureDim.theorem_A",
+      "lean_statement_sha256": "4e63fa645b64e3d38abb22ce7169ace332751a9e3fd967e311b525a4e784eb11",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_A_witness"
+    },
+    {
+      "id": "C2",
+      "claim_id": "C2",
+      "is_main": true,
+      "informal_statement": "In dimension five and for n at least 11 the bound is 1 + (n-1) + C(n-1,2) + C(n-1,3), with equality exactly for the cyclic arrangement.",
+      "lean_theorem": "RoudneffConjectureDim.dimension_five",
+      "lean_statement_sha256": "e490ba191722a90a7088c5081e8caeda1a10ecbf89e2322abb90749bb186c2b5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.dimension_five_witness"
+    },
+    {
+      "id": "C3",
+      "claim_id": "C3",
+      "is_main": true,
+      "informal_statement": "In dimension five the bound C_5(n) holds for all n at least 6, and its values at 9, 10 and 11 are 102, 132 and 176.",
+      "lean_theorem": "RoudneffConjectureDim.dimension_five_small",
+      "lean_statement_sha256": "05606a5fba9db49f7f41dff6e983c8e628e48f6d808b11f8abf3369a0c0b7024",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C4",
+      "claim_id": "C4",
+      "is_main": true,
+      "informal_statement": "Let d ≥ 3. Suppose that 1. every simple arrangement of\nm ≥ 2d + 1 pseudohyperplanes in P^{d−1} has at most C_{d−1}(m) complete\ncells, and 2. every simple arrangement of 2d + 1 pseudohyperplanes in P^d has\nat most C_d(2d+1) complete cells, with equality only for the cyclic\narrangement. Then for every n ≥ 2d + 1, every arrangement of n\npseudohyperplanes in P^d, simple or not, has at most C_d(n) complete cells,\nwith equality only for the cyclic arrangement.",
+      "lean_theorem": "RoudneffConjectureDim.theorem_B",
+      "lean_statement_sha256": "1a76d61b27823c5866afedda1387d28bc08062a6a48c2da9ef673e51251d4af5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_B_witness"
+    },
+    {
+      "id": "C5",
+      "claim_id": "C5",
+      "is_main": true,
+      "informal_statement": "Consequently Conjecture 4.4 holds for all\nn ≥ d + 1 ≥ 3 if and only if it holds for all pairs (d, n) with\nd + 1 ≤ n ≤ 2d + 1 and d ≥ 2.",
+      "lean_theorem": "RoudneffConjectureDim.small_cases_suffice",
+      "lean_statement_sha256": "c6ff854a635a0d731be15c0aefb90206fb83763bfd93bf3f723b4beb5446a7a5",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C6a",
+      "claim_id": "C6a",
+      "is_main": false,
+      "informal_statement": "This is the number of complete cells of the\ncyclic arrangement.",
+      "lean_theorem": "RoudneffConjectureDim.cyclic_count",
+      "lean_statement_sha256": "41e107e31a4815f24ba21c34a59f1ade6e0e0ec5fdd90717ede6ae8db8d34196",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_count_witness"
+    },
+    {
+      "id": "C6b",
+      "claim_id": "C6b",
+      "is_main": false,
+      "informal_statement": "For n ≥ 2d + 1 the first two terms vanish and\nC_d(n) = Σ_{i=0}^{d−2} C(n−1, i).",
+      "lean_theorem": "RoudneffConjectureDim.cellBound_large",
+      "lean_statement_sha256": "30df4aba313314a12173d509ca82b6c745770ba1ab5e049c052cf566165b6ca1",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_large_witness"
+    },
+    {
+      "id": "C6c",
+      "claim_id": "C6c",
+      "is_main": false,
+      "informal_statement": "`cyclic_exists`\ngives a cyclic arrangement of real hyperplanes for each such pair",
+      "lean_theorem": "RoudneffConjectureDim.cyclic_exists",
+      "lean_statement_sha256": "d5ece5027035d4a332c7532b97885ca5b2cd5cb0f202983e64be1828c02e2e23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_exists_witness"
+    },
+    {
+      "id": "C6d",
+      "claim_id": "C6d",
+      "is_main": false,
+      "informal_statement": "`cyclic_unique` shows that two cyclic arrangements of the same size are\nisomorphic.",
+      "lean_theorem": "RoudneffConjectureDim.cyclic_unique",
+      "lean_statement_sha256": "af81381ab710fbee71ef709912b78907446e73ea2285bbc0c938edf93a7fdacf",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_unique_witness"
+    },
+    {
+      "id": "C7a",
+      "claim_id": "C7a",
+      "is_main": false,
+      "informal_statement": "Let M be uniform and h ∈ E. Let two(h) be\nthe number of pairs ±T of complete topes T of M\\h for which both extensions\n(T,+), (T,−) are complete in M. Then κ(M) ≤ κ(M\\h) + two(h) and\ntwo(h) ≤ κ(M/h)",
+      "lean_theorem": "RoudneffConjectureDim.recursion",
+      "lean_statement_sha256": "14472ad09c76cd5fddf9974cf79a9db57a16c7a9a6d99a6a163b8a5b7867b876",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.recursion_witness"
+    },
+    {
+      "id": "C7b",
+      "claim_id": "C7b",
+      "is_main": false,
+      "informal_statement": "`minors_chirotope`\nproves that they are oriented matroids, and that they are uniform if M is.",
+      "lean_theorem": "RoudneffConjectureDim.minors_chirotope",
+      "lean_statement_sha256": "1d57c8211f0b92343d8023b66506a5faa91ff747e98cdacc876a433e9bfba2de",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.minors_chirotope_witness"
+    },
+    {
+      "id": "C7c",
+      "claim_id": "C7c",
+      "is_main": false,
+      "informal_statement": "C_d(n−1) + C_{d−1}(n−1) − C_d(n) =\nC(d−1, n−d−2) + C(d−2, n−d−3)",
+      "lean_theorem": "RoudneffConjectureDim.cellBound_pascal",
+      "lean_statement_sha256": "3b75edb925ef047a75ae8f314bc2cedc765c05246facafb9ca0f3b44811f4531",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_pascal_witness"
+    },
+    {
+      "id": "C8",
+      "claim_id": "C8",
+      "is_main": false,
+      "informal_statement": "A uniform oriented matroid of rank r on\nn ≤ r+2 elements is cyclic.",
+      "lean_theorem": "RoudneffConjectureDim.low_corank_cyclic",
+      "lean_statement_sha256": "bd0575f70fcd409666dd394fd9ec7ab2e7357c9213abe0ef23f66b89afbe4798",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.low_corank_cyclic_witness"
+    },
+    {
+      "id": "C9",
+      "claim_id": "C9",
+      "is_main": false,
+      "informal_statement": "Let M be uniform of rank 3 on n ≥ 4 elements\nwith κ(M) > 0. Then M is cyclic.",
+      "lean_theorem": "RoudneffConjectureDim.plane_cyclic",
+      "lean_statement_sha256": "627ebeca8a2f9d71082d2b01366fe87aece97ba745c58dd3ceea502281b43c30",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.plane_cyclic_witness"
+    },
+    {
+      "id": "C10",
+      "claim_id": "C10",
+      "is_main": false,
+      "informal_statement": "Let d ≥ 2 and n ≥ d+1. Suppose\nevery uniform M′ of type (d,n) has κ(M′) ≤ C_d(n), with equality only if M′ is\ncyclic. Then every non-uniform oriented matroid M of type (d,n) has\nκ(M) < C_d(n).",
+      "lean_theorem": "RoudneffConjectureDim.nonsimple_lt",
+      "lean_statement_sha256": "e79fb696a807687705f2f622f36a5f9fe4e4c0b72244a73085b2094213f0767c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.nonsimple_lt_witness"
+    },
+    {
+      "id": "C11",
+      "claim_id": "C11",
+      "is_main": false,
+      "informal_statement": "\"T(3,7) ≤ 5, T(3,8) ≤ 6, T(3,9) ≤ 7, T(4,8) ≤ 28, T(4,9) ≤ 34, T(4,10) ≤ 43,\nT(5,9) ≤ 98, T(5,10) ≤ 131\" and \"T(5,11) ≤ 175\", where T(d,n) is the largest\nnumber of complete cells of a noncyclic uniform M of type (d,n).",
+      "lean_theorem": "RoudneffConjectureDim.finite_bounds",
+      "lean_statement_sha256": "19e495106051b71e51929dda06b59e01db5fe05efb730e2f3ac8be784375ae94",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "inapplicable"
+    },
+    {
+      "id": "C12",
+      "claim_id": "C12",
+      "is_main": false,
+      "informal_statement": "For d at least 3 a noncyclic simple arrangement of at least d+5 elements has at most C_d - (d-1) complete cells, or after relabelling its deletion and contraction at the last element are both noncyclic.",
+      "lean_theorem": "RoudneffConjectureDim.noncyclic_step",
+      "lean_statement_sha256": "3b09fec724ec583c9d92c82eb40560d5481619102476c68f10bc83d0e9c43bd6",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.noncyclic_step_witness"
+    },
+    {
+      "id": "C13",
+      "claim_id": "C13",
+      "is_main": false,
+      "informal_statement": "Let N be cyclic of rank r ≥ 2 on m ≥ r+2\nelements, with order 1,…,m in which some reorientation is alternating. Then e, f\nare inseparable iff they are neighbours in the cyclic order 1,2,…,m,1. Hence N\ndetermines this cyclic order up to reversal. Moreover, for every linear order\nobtained by cutting the cyclic order at any place, in either direction, there is a\nreorientation of N that is alternating for it, unique up to reorienting all\nelements.",
+      "lean_theorem": "RoudneffConjectureDim.cyclic_order",
+      "lean_statement_sha256": "db3bff5015485bf96e6216cd6f4e38bac2413d2bbafc9b7e146157fc360cce49",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_order_witness"
+    },
+    {
+      "id": "C14a",
+      "claim_id": "C14a",
+      "is_main": false,
+      "informal_statement": "Let M be uniform of rank r ≥ 2 on n ≥ r+4\nelements. If M\\e is cyclic for every e, then M is cyclic",
+      "lean_theorem": "RoudneffConjectureDim.glue_deletions",
+      "lean_statement_sha256": "60fc4596395521515fa45cfb20ebae28b89e4d2f8e6762211650291171acda8c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_deletions_witness"
+    },
+    {
+      "id": "C14b",
+      "claim_id": "C14b",
+      "is_main": false,
+      "informal_statement": "Let M be uniform\nof rank r ≥ 4 on n ≥ r+2 elements. If M/h is cyclic for every h, then M is\ncyclic.",
+      "lean_theorem": "RoudneffConjectureDim.glue_contractions",
+      "lean_statement_sha256": "9a91e7cc440a639c2acfb486d980a4dfb5bae67e939b312602671fabb7966b23",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_contractions_witness"
+    },
+    {
+      "id": "C15",
+      "claim_id": "C15",
+      "is_main": false,
+      "informal_statement": "Let r ≥ 3, n ≥ r+1, let Z be an r-subset of\n{1,…,n} and p ∈ {±}^Z. Then there is a complete tope T of A_r(n) such that T, or\nT^e for some e, restricts to p on Z.",
+      "lean_theorem": "RoudneffConjectureDim.pattern_extends",
+      "lean_statement_sha256": "26fc0480890e57c3ec0f73fdcc7547820d4cc151efd2d6868dbfefbf6c531c9d",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.pattern_extends_witness"
+    },
+    {
+      "id": "S1",
+      "claim_id": "S1",
+      "is_main": false,
+      "informal_statement": "Determinant signs of spanning real vectors form a chirotope",
+      "lean_theorem": "RoudneffConjectureDim.signs_chirotope",
+      "lean_statement_sha256": "0a138efb70ad7ef2f607021549ed430407f6d45fee052c29b33a43f3f5e8cd2c",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.signs_chirotope_witness"
+    },
+    {
+      "id": "S2",
+      "claim_id": "S2",
+      "is_main": false,
+      "informal_statement": "For real vectors spanning the space, a sign vector is a tope exactly when it is the sign vector of a point on none of the hyperplanes.",
+      "lean_theorem": "RoudneffConjectureDim.tope_iff_point",
+      "lean_statement_sha256": "6187cce98fa6b7be9e1ce61ecbcdfbc68969fe55f7a1ee1b70051ae1493df941",
+      "fidelity": "exact",
+      "counts_as_lean": true,
+      "witness_coverage": "required",
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.tope_iff_point_witness"
+    }
+  ],
+  "footgun_signoffs": [
+    {
+      "declaration": "RoudneffConjectureDim.cellBound",
+      "kind": "nat_truncating_sub",
+      "justification": "In the counting range n ≥ d+1 and d ≥ 2, both lower indices are nonnegative and range (d−1) ends at d−2. At n = d+1 the second index is exactly zero. The large-size identity also allows d = 1."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cellBound_large",
+      "kind": "nat_truncating_sub",
+      "justification": "For d ≥ 1 and n ≥ 2d+1, n−d > d and n−d−1 > d−1. Both binomials vanish and the sum is empty at d = 1."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cellBound_pascal",
+      "kind": "nat_truncating_sub",
+      "justification": "The assumption d ≥ 3 protects d−1 and d−2. The k = 0 branch implements the negative lower index as zero. Otherwise k−1 is exact. The difference of counts is written additively."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.completeCells",
+      "kind": "division_operator",
+      "justification": "Negation pairs complete topes without fixed points on nonempty ground sets by even_complete. All uses counting projective cells here have at least one label, including both minors in recursion."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.completeCells",
+      "kind": "junk_value_api",
+      "justification": "The subtype of complete sign vectors is finite inside the function space from Fin n to the three signs. Nat.card cannot use its infinite-type default."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.contractionRank",
+      "kind": "nat_truncating_sub",
+      "justification": "A containing basis in the decrement branch supplies an index in Fin r, forcing positive rank. A loop leaves rank unchanged."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cyclic_order",
+      "kind": "nat_truncating_sub",
+      "justification": "The apparent natural subtraction in the reflection is on Fin (n+1). The elaborated type resolves the static warning. In particular 0−1 gives n."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cyclic_order",
+      "kind": "truncating_sub",
+      "justification": "Subtraction on Fin (n+1) wraps modulo n+1. The map i ↦ k−i reverses the cyclic order, including across zero, as required."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.deletionRank",
+      "kind": "nat_truncating_sub",
+      "justification": "At rank zero the empty basis avoids every element of a chirotope. Only a coloop at positive rank causes a drop by one."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.dimension_five",
+      "kind": "nat_truncating_sub",
+      "justification": "The premise n ≥ 11 gives n−1 ≥ 10. Both the inequality and equality use the same exact index."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.doubleCells",
+      "kind": "division_operator",
+      "justification": "Negation preserves deletion completeness and interchanges the two signed insertions. The n ≥ 1 remaining labels rule out fixed points. Thus halving counts opposite pairs."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.doubleCells",
+      "kind": "junk_value_api",
+      "justification": "All candidates lie in the finite space Fin n → SignType. Adding completeness conditions still gives a finite subtype for Nat.card."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.noncyclic_step",
+      "kind": "nat_truncating_sub",
+      "justification": "The premise d ≥ 3 makes the loss d−1 positive and exact. It is added to the count, so no subtraction from the bound can underflow."
+    },
+    {
+      "declaration": "RoudneffConjectureDim.theorem_B",
+      "kind": "nat_truncating_sub",
+      "justification": "The premise d ≥ 3 gives d−1 ≥ 2 and (d−1)+1 = d. The first premise concerns precisely the preceding projective dimension."
+    }
+  ],
+  "verdict": "PASS",
+  "blocking_reds": 0,
+  "external_hypotheses": [],
+  "open_problems": []
+}

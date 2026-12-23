@@ -1,0 +1,163 @@
+{
+  "inputs_sha256": {
+    "Challenge.lean": "7eae4ac8eed47abe1c3f74cf8ebbd086e1a8f9193b048f397713514172b84c80",
+    "lake-manifest.json": "bc852367b009b93c940d30cca0f3964fbbbe4db4b8cff3c23476a2dce549be9b",
+    "lakefile.toml": "9789d5f484adfbd7e251f84b5072a322b798ca5ac52ab7c625dfb87f35af2055",
+    "lean-toolchain": "ca5f1f601d34c49079e38d7e7041eb0f2a9c227fbc1df0f404820069a052330c"
+  },
+  "kind": "fidelity-packet-record",
+  "open_problems": [],
+  "packet_file_sha256": "da3b779d2b72dca0f3afef9a3a0e15f86b9bbd8e9b754806c8fa587b21e1adc1",
+  "rec": {
+    "footguns": [
+      {
+        "declaration": "RoudneffConjectureDim.cellBound",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.cellBound_large",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.cellBound_pascal",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.completeCells",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.completeCells",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.contractionRank",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.cyclic_order",
+        "details": [
+          "HSub.hSub at Fin"
+        ],
+        "kind": "truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.deletionRank",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.dimension_five",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.doubleCells",
+        "details": [
+          "HDiv.hDiv",
+          "HDiv.hDiv at Nat"
+        ],
+        "kind": "division_operator"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.doubleCells",
+        "details": [
+          "Nat.card"
+        ],
+        "kind": "junk_value_api"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.noncyclic_step",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      },
+      {
+        "declaration": "RoudneffConjectureDim.theorem_B",
+        "details": [
+          "HSub.hSub at Nat"
+        ],
+        "kind": "nat_truncating_sub"
+      }
+    ],
+    "nonvacuity": {
+      "RoudneffConjectureDim.cellBound_large": "∃ (d : ℕ) (n : ℕ) (_ : 1 ≤ d) (_ : 2 * d + 1 ≤ n), True",
+      "RoudneffConjectureDim.cellBound_pascal": "∃ (d : ℕ) (k : ℕ) (_ : 3 ≤ d), True",
+      "RoudneffConjectureDim.cyclic_count": "∃ (d : ℕ) (n : ℕ) (_ : 2 ≤ d) (_ : d + 1 ≤ n) (χ : (Fin (d + 1) → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ) (_ : RoudneffConjectureDim.Cyclic χ), True",
+      "RoudneffConjectureDim.cyclic_exists": "∃ (d : ℕ) (n : ℕ) (_ : 2 ≤ d) (_ : d + 1 ≤ n), True",
+      "RoudneffConjectureDim.cyclic_order": "∃ (r : ℕ) (n : ℕ) (χ : (Fin r → Fin (n + 1)) → SignType) (_ : 2 ≤ r) (_ : r + 2 ≤ n + 1) (_ : RoudneffConjectureDim.Chirotope χ) (ρ : Equiv.Perm (Fin (n + 1))) (w : Fin (n + 1) → SignType) (_ : RoudneffConjectureDim.Alternates χ ρ w), True",
+      "RoudneffConjectureDim.cyclic_unique": "∃ (d : ℕ) (n : ℕ) (χ : (Fin (d + 1) → Fin n) → SignType) (ψ : (Fin (d + 1) → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ) (_ : RoudneffConjectureDim.Arrangement ψ) (_ : RoudneffConjectureDim.Cyclic χ) (_ : RoudneffConjectureDim.Cyclic ψ), True",
+      "RoudneffConjectureDim.dimension_five": "∃ (n : ℕ) (_ : 11 ≤ n) (χ : (Fin 6 → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ), True",
+      "RoudneffConjectureDim.dimension_five_small": "True",
+      "RoudneffConjectureDim.finite_bounds": "True",
+      "RoudneffConjectureDim.glue_contractions": "∃ (r : ℕ) (n : ℕ) (χ : (Fin r → Fin (n + 1)) → SignType) (_ : 4 ≤ r) (_ : RoudneffConjectureDim.Chirotope χ) (_ : RoudneffConjectureDim.Uniform χ) (_ : ∀ (e : Fin (n + 1)), RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.contraction χ e)), True",
+      "RoudneffConjectureDim.glue_deletions": "∃ (r : ℕ) (n : ℕ) (χ : (Fin r → Fin (n + 1)) → SignType) (_ : r + 4 ≤ n + 1) (_ : RoudneffConjectureDim.Chirotope χ) (_ : RoudneffConjectureDim.Uniform χ) (_ : ∀ (e : Fin (n + 1)), RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.deletion χ e)), True",
+      "RoudneffConjectureDim.low_corank_cyclic": "∃ (r : ℕ) (n : ℕ) (_ : n ≤ r + 2) (χ : (Fin r → Fin n) → SignType) (_ : RoudneffConjectureDim.Chirotope χ) (_ : RoudneffConjectureDim.Uniform χ), True",
+      "RoudneffConjectureDim.minors_chirotope": "∃ (r : ℕ) (n : ℕ) (χ : (Fin r → Fin (n + 1)) → SignType) (_ : RoudneffConjectureDim.Chirotope χ) (e : Fin (n + 1)), True",
+      "RoudneffConjectureDim.noncyclic_step": "∃ (d : ℕ) (n : ℕ) (_ : 3 ≤ d) (_ : d + 4 ≤ n) (χ : (Fin (d + 1) → Fin (n + 1)) → SignType) (_ : RoudneffConjectureDim.Arrangement χ) (_ : RoudneffConjectureDim.Uniform χ) (_ : ¬RoudneffConjectureDim.Cyclic χ), True",
+      "RoudneffConjectureDim.nonsimple_lt": "∃ (d : ℕ) (n : ℕ) (_ : 2 ≤ d) (_ : d + 1 ≤ n) (_ : ∀ (ψ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound d n ∧ (RoudneffConjectureDim.completeCells ψ = RoudneffConjectureDim.cellBound d n → RoudneffConjectureDim.Cyclic ψ)) (χ : (Fin (d + 1) → Fin n) → SignType) (_ : RoudneffConjectureDim.Chirotope χ) (_ : ¬RoudneffConjectureDim.Uniform χ), True",
+      "RoudneffConjectureDim.pattern_extends": "∃ (r : ℕ) (n : ℕ) (χ : (Fin r → Fin n) → SignType) (_ : 3 ≤ r) (_ : RoudneffConjectureDim.Chirotope χ) (_ : ∀ (x : Fin r → Fin n), StrictMono x → χ x = 1) (z : Fin r → Fin n) (_ : Function.Injective z) (p : Fin r → SignType) (_ : ∀ (i : Fin r), p i ≠ 0), True",
+      "RoudneffConjectureDim.plane_cyclic": "∃ (n : ℕ) (χ : (Fin 3 → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ) (_ : RoudneffConjectureDim.Uniform χ) (_ : 0 < RoudneffConjectureDim.completeCells χ), True",
+      "RoudneffConjectureDim.recursion": "∃ (r : ℕ) (n : ℕ) (_ : 1 ≤ n) (χ : (Fin r → Fin (n + 1)) → SignType) (_ : RoudneffConjectureDim.Chirotope χ) (_ : RoudneffConjectureDim.Uniform χ) (h : Fin (n + 1)), True",
+      "RoudneffConjectureDim.signs_chirotope": "∃ (r : ℕ) (n : ℕ) (v : Fin n → Fin r → ℝ) (_ : ∃ (x : Fin r → Fin n), RoudneffConjectureDim.signs v x ≠ 0), True",
+      "RoudneffConjectureDim.small_cases_suffice": "True",
+      "RoudneffConjectureDim.theorem_A": "∃ (d : ℕ) (n : ℕ) (_ : 2 ≤ d) (_ : d ≤ 5) (_ : d + 1 ≤ n) (χ : (Fin (d + 1) → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ), True",
+      "RoudneffConjectureDim.theorem_B": "∃ (d : ℕ) (_ : 3 ≤ d) (_ : ∀ m ≥ 2 * d + 1, ∀ (ψ : (Fin (d - 1 + 1) → Fin m) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound (d - 1) m) (_ : ∀ (ψ : (Fin (d + 1) → Fin (2 * d + 1)) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound d (2 * d + 1) ∧ (RoudneffConjectureDim.completeCells ψ = RoudneffConjectureDim.cellBound d (2 * d + 1) → RoudneffConjectureDim.Cyclic ψ)) (n : ℕ) (_ : 2 * d + 1 ≤ n) (χ : (Fin (d + 1) → Fin n) → SignType) (_ : RoudneffConjectureDim.Arrangement χ), True",
+      "RoudneffConjectureDim.tope_iff_point": "∃ (r : ℕ) (n : ℕ) (v : Fin n → Fin r → ℝ) (_ : ∃ (x : Fin r → Fin n), RoudneffConjectureDim.signs v x ≠ 0) (T : Fin n → SignType), True"
+    },
+    "spec_module": "Challenge",
+    "statement_sha256": {
+      "RoudneffConjectureDim.cellBound_large": "30df4aba313314a12173d509ca82b6c745770ba1ab5e049c052cf566165b6ca1",
+      "RoudneffConjectureDim.cellBound_pascal": "3b75edb925ef047a75ae8f314bc2cedc765c05246facafb9ca0f3b44811f4531",
+      "RoudneffConjectureDim.cyclic_count": "41e107e31a4815f24ba21c34a59f1ade6e0e0ec5fdd90717ede6ae8db8d34196",
+      "RoudneffConjectureDim.cyclic_exists": "d5ece5027035d4a332c7532b97885ca5b2cd5cb0f202983e64be1828c02e2e23",
+      "RoudneffConjectureDim.cyclic_order": "db3bff5015485bf96e6216cd6f4e38bac2413d2bbafc9b7e146157fc360cce49",
+      "RoudneffConjectureDim.cyclic_unique": "af81381ab710fbee71ef709912b78907446e73ea2285bbc0c938edf93a7fdacf",
+      "RoudneffConjectureDim.dimension_five": "e490ba191722a90a7088c5081e8caeda1a10ecbf89e2322abb90749bb186c2b5",
+      "RoudneffConjectureDim.dimension_five_small": "05606a5fba9db49f7f41dff6e983c8e628e48f6d808b11f8abf3369a0c0b7024",
+      "RoudneffConjectureDim.finite_bounds": "19e495106051b71e51929dda06b59e01db5fe05efb730e2f3ac8be784375ae94",
+      "RoudneffConjectureDim.glue_contractions": "9a91e7cc440a639c2acfb486d980a4dfb5bae67e939b312602671fabb7966b23",
+      "RoudneffConjectureDim.glue_deletions": "60fc4596395521515fa45cfb20ebae28b89e4d2f8e6762211650291171acda8c",
+      "RoudneffConjectureDim.low_corank_cyclic": "bd0575f70fcd409666dd394fd9ec7ab2e7357c9213abe0ef23f66b89afbe4798",
+      "RoudneffConjectureDim.minors_chirotope": "1d57c8211f0b92343d8023b66506a5faa91ff747e98cdacc876a433e9bfba2de",
+      "RoudneffConjectureDim.noncyclic_step": "3b09fec724ec583c9d92c82eb40560d5481619102476c68f10bc83d0e9c43bd6",
+      "RoudneffConjectureDim.nonsimple_lt": "e79fb696a807687705f2f622f36a5f9fe4e4c0b72244a73085b2094213f0767c",
+      "RoudneffConjectureDim.pattern_extends": "26fc0480890e57c3ec0f73fdcc7547820d4cc151efd2d6868dbfefbf6c531c9d",
+      "RoudneffConjectureDim.plane_cyclic": "627ebeca8a2f9d71082d2b01366fe87aece97ba745c58dd3ceea502281b43c30",
+      "RoudneffConjectureDim.recursion": "14472ad09c76cd5fddf9974cf79a9db57a16c7a9a6d99a6a163b8a5b7867b876",
+      "RoudneffConjectureDim.signs_chirotope": "0a138efb70ad7ef2f607021549ed430407f6d45fee052c29b33a43f3f5e8cd2c",
+      "RoudneffConjectureDim.small_cases_suffice": "c6ff854a635a0d731be15c0aefb90206fb83763bfd93bf3f723b4beb5446a7a5",
+      "RoudneffConjectureDim.theorem_A": "4e63fa645b64e3d38abb22ce7169ace332751a9e3fd967e311b525a4e784eb11",
+      "RoudneffConjectureDim.theorem_B": "1a76d61b27823c5866afedda1387d28bc08062a6a48c2da9ef673e51251d4af5",
+      "RoudneffConjectureDim.tope_iff_point": "6187cce98fa6b7be9e1ce61ecbcdfbc68969fe55f7a1ee1b70051ae1493df941"
+    },
+    "status": "PASS"
+  },
+  "spec_file": "Challenge.lean",
+  "status": "PASS",
+  "target": "RoudneffConjectureDim"
+}

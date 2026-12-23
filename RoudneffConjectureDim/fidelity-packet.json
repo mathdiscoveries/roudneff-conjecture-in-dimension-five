@@ -1,0 +1,445 @@
+{
+  "definitions": [
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Alternates",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Equiv.Perm (Fin n) → (Fin n → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) =>\n  (∀ (e : Fin n), u e ≠ 0) ∧\n    ∃ (c : SignType), c ≠ 0 ∧ ∀ (x : Fin r → Fin n), StrictMono x → RoudneffConjectureDim.act σ u c χ x = 1"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "toChirotope",
+              "type": "RoudneffConjectureDim.Chirotope χ"
+            },
+            {
+              "binder": "explicit",
+              "name": "pairs",
+              "type": "∀ (i j : Fin n), i ≠ j → ∃ (x : Fin r → Fin n), χ x ≠ 0 ∧ i ∈ Set.range x ∧ j ∈ Set.range x"
+            }
+          ],
+          "name": "RoudneffConjectureDim.Arrangement.mk",
+          "type": "∀ {r n : ℕ} {χ : (Fin r → Fin n) → SignType},\n  RoudneffConjectureDim.Chirotope χ →\n    (∀ (i j : Fin n), i ≠ j → ∃ (x : Fin r → Fin n), χ x ≠ 0 ∧ i ∈ Set.range x ∧ j ∈ Set.range x) →\n      RoudneffConjectureDim.Arrangement χ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "toChirotope",
+          "projection": "RoudneffConjectureDim.Arrangement.toChirotope",
+          "subobject": "RoudneffConjectureDim.Chirotope",
+          "type": "RoudneffConjectureDim.Chirotope χ"
+        },
+        {
+          "binder": "explicit",
+          "name": "pairs",
+          "projection": "RoudneffConjectureDim.Arrangement.pairs",
+          "type": "∀ (i j : Fin n), i ≠ j → ∃ (x : Fin r → Fin n), χ x ≠ 0 ∧ i ∈ Set.range x ∧ j ∈ Set.range x"
+        }
+      ],
+      "kind": "structure",
+      "name": "RoudneffConjectureDim.Arrangement",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Prop"
+    },
+    {
+      "constructors": [
+        {
+          "arguments": [
+            {
+              "binder": "explicit",
+              "name": "nonzero",
+              "type": "∃ (x : Fin r → Fin n), χ x ≠ 0"
+            },
+            {
+              "binder": "explicit",
+              "name": "alternating",
+              "type": "∀ (x : Fin r → Fin n) (i j : Fin r), i ≠ j → χ (x ∘ ⇑(Equiv.swap i j)) = -χ x",
+              "type_typed": "∀ (x : Fin r → Fin n) (i j : Fin r), i ≠ j → χ (x ∘ (⇑(Equiv.swap i j) : Fin r → Fin r)) = -χ x"
+            },
+            {
+              "binder": "explicit",
+              "name": "exchange",
+              "type": "∀ (x y : Fin r → Fin n) (p : Fin r), (∀ (i : Fin r), 0 ≤ χ (Function.update x p (y i)) * χ (Function.update y i (x p))) → 0 ≤ χ x * χ y"
+            }
+          ],
+          "name": "RoudneffConjectureDim.Chirotope.mk",
+          "type": "∀ {r n : ℕ} {χ : (Fin r → Fin n) → SignType},\n  (∃ (x : Fin r → Fin n), χ x ≠ 0) →\n    (∀ (x : Fin r → Fin n) (i j : Fin r), i ≠ j → χ (x ∘ ⇑(Equiv.swap i j)) = -χ x) →\n      (∀ (x y : Fin r → Fin n) (p : Fin r),\n          (∀ (i : Fin r), 0 ≤ χ (Function.update x p (y i)) * χ (Function.update y i (x p))) → 0 ≤ χ x * χ y) →\n        RoudneffConjectureDim.Chirotope χ"
+        }
+      ],
+      "fields": [
+        {
+          "binder": "explicit",
+          "name": "nonzero",
+          "projection": "RoudneffConjectureDim.Chirotope.nonzero",
+          "type": "∃ (x : Fin r → Fin n), χ x ≠ 0"
+        },
+        {
+          "binder": "explicit",
+          "name": "alternating",
+          "projection": "RoudneffConjectureDim.Chirotope.alternating",
+          "type": "∀ (x : Fin r → Fin n) (i j : Fin r), i ≠ j → χ (x ∘ ⇑(Equiv.swap i j)) = -χ x",
+          "type_typed": "∀ (x : Fin r → Fin n) (i j : Fin r), i ≠ j → χ (x ∘ (⇑(Equiv.swap i j) : Fin r → Fin r)) = -χ x"
+        },
+        {
+          "binder": "explicit",
+          "name": "exchange",
+          "projection": "RoudneffConjectureDim.Chirotope.exchange",
+          "type": "∀ (x y : Fin r → Fin n) (p : Fin r), (∀ (i : Fin r), 0 ≤ χ (Function.update x p (y i)) * χ (Function.update y i (x p))) → 0 ≤ χ x * χ y"
+        }
+      ],
+      "kind": "structure",
+      "name": "RoudneffConjectureDim.Chirotope",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Prop"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Complete",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → (Fin n → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignType) =>\n  RoudneffConjectureDim.Tope χ T ∧ ∀ (e : Fin n), RoudneffConjectureDim.Tope χ (Function.update T e (-T e))"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Cyclic",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) =>\n  ∃ (η : (Fin r → Fin n) → SignType),\n    RoudneffConjectureDim.Isomorphic χ η ∧ ∀ (x : Fin r → Fin n), StrictMono x → η x = 1"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Extremal",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (d n b : ℕ) =>\n  ∀ (χ : (Fin (d + 1) → Fin n) → SignType),\n    RoudneffConjectureDim.Arrangement χ →\n      RoudneffConjectureDim.completeCells χ ≤ b ∧\n        (RoudneffConjectureDim.completeCells χ = b ↔ RoudneffConjectureDim.Cyclic χ)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Inseparable",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Fin n → Fin n → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (e f : Fin n) =>\n  ∃ (s : SignType),\n    ∀ (g : Fin (r + 1) → Fin n) (i j : Fin (r + 1)),\n      g i = e →\n        g j = f →\n          RoudneffConjectureDim.circuit χ g i ≠ 0 →\n            RoudneffConjectureDim.circuit χ g j ≠ 0 →\n              RoudneffConjectureDim.circuit χ g i * RoudneffConjectureDim.circuit χ g j = s"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Isomorphic",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → ((Fin r → Fin n) → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ η : (Fin r → Fin n) → SignType) =>\n  ∃ (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) (c : SignType),\n    (∀ (e : Fin n), u e ≠ 0) ∧ c ≠ 0 ∧ η = RoudneffConjectureDim.act σ u c χ"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.NoncyclicBound",
+      "type": "ℕ → ℕ → ℕ → Prop",
+      "value": "fun (d n b : ℕ) =>\n  ∀ (χ : (Fin (d + 1) → Fin n) → SignType),\n    RoudneffConjectureDim.Arrangement χ →\n      RoudneffConjectureDim.Uniform χ → ¬RoudneffConjectureDim.Cyclic χ → RoudneffConjectureDim.completeCells χ ≤ b"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Tope",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → (Fin n → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignType) =>\n  (∀ (e : Fin n), T e ≠ 0) ∧\n    ∀ (f : Fin (r + 1) → Fin n),\n      (∃ (i : Fin (r + 1)), RoudneffConjectureDim.circuit χ f i ≠ 0) →\n        (∃ (i : Fin (r + 1)), T (f i) * RoudneffConjectureDim.circuit χ f i = 1) ∧\n          ∃ (i : Fin (r + 1)), T (f i) * RoudneffConjectureDim.circuit χ f i = -1"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.Uniform",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → Prop",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) => ∀ (x : Fin r → Fin n), Function.Injective x → χ x ≠ 0"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.act",
+      "type": "{r n : ℕ} →\n  Equiv.Perm (Fin n) → (Fin n → SignType) → SignType → ((Fin r → Fin n) → SignType) → (Fin r → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) (c : SignType) (χ : (Fin r → Fin n) → SignType)\n    (x : Fin r → Fin n) =>\n  (c * ∏ i : Fin r, u (x i)) * χ (⇑σ ∘ x)",
+      "value_typed": "fun {r n : ℕ} (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) (c : SignType) (χ : (Fin r → Fin n) → SignType)\n    (x : Fin r → Fin n) =>\n  (c * ∏ i : Fin r, u (x i)) * χ ((⇑σ : Fin n → Fin n) ∘ x)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.cellBound",
+      "type": "ℕ → ℕ → ℕ",
+      "value": "fun (d n : ℕ) => d.choose (n - d) + (d - 1).choose (n - d - 1) + ∑ i ∈ Finset.range (d - 1), (n - 1).choose i"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.circuit",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → (Fin (r + 1) → Fin n) → Fin (r + 1) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (f : Fin (r + 1) → Fin n) (i : Fin (r + 1)) =>\n  (-1) ^ ↑i * χ (f ∘ i.succAbove)",
+      "value_typed": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (f : Fin (r + 1) → Fin n) (i : Fin (r + 1)) =>\n  (-1) ^ (↑i : ℕ) * χ (f ∘ i.succAbove)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.completeCells",
+      "type": "{r n : ℕ} → ((Fin r → Fin n) → SignType) → ℕ",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin n) → SignType) =>\n  Nat.card { T : Fin n → SignType // RoudneffConjectureDim.Complete χ T } / 2"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.contraction",
+      "type": "{r n : ℕ} →\n  (χ : (Fin r → Fin (n + 1)) → SignType) →\n    (h : Fin (n + 1)) → (Fin (RoudneffConjectureDim.contractionRank χ h) → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) =>\n  RoudneffConjectureDim.minor χ h (RoudneffConjectureDim.contractionRank χ h)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.contractionRank",
+      "type": "{r n : ℕ} → ((Fin r → Fin (n + 1)) → SignType) → Fin (n + 1) → ℕ",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) =>\n  if ∃ (x : Fin r → Fin (n + 1)), (∃ (i : Fin r), x i = h) ∧ χ x ≠ 0 then r - 1 else r"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.deleteLast",
+      "type": "{r n : ℕ} → ((Fin r → Fin (n + 1)) → SignType) → (Fin r → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (x : Fin r → Fin n) => χ (Fin.castSucc ∘ x)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.deletion",
+      "type": "{r n : ℕ} →\n  (χ : (Fin r → Fin (n + 1)) → SignType) →\n    (h : Fin (n + 1)) → (Fin (RoudneffConjectureDim.deletionRank χ h) → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) =>\n  RoudneffConjectureDim.minor χ h (RoudneffConjectureDim.deletionRank χ h)"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.deletionRank",
+      "type": "{r n : ℕ} → ((Fin r → Fin (n + 1)) → SignType) → Fin (n + 1) → ℕ",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) =>\n  if ∃ (x : Fin r → Fin n), χ (h.succAbove ∘ x) ≠ 0 then r else r - 1"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.doubleCells",
+      "type": "{r n : ℕ} → ((Fin r → Fin (n + 1)) → SignType) → Fin (n + 1) → ℕ",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) =>\n  Nat.card\n      { T : Fin n → SignType //\n        RoudneffConjectureDim.Complete (RoudneffConjectureDim.deletion χ h) T ∧\n          RoudneffConjectureDim.Complete χ (h.insertNth 1 T) ∧ RoudneffConjectureDim.Complete χ (h.insertNth (-1) T) } /\n    2"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.minor",
+      "type": "{r n : ℕ} → ((Fin r → Fin (n + 1)) → SignType) → Fin (n + 1) → (k : ℕ) → (Fin k → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) (k : ℕ) (x : Fin k → Fin n) =>\n  χ fun (i : Fin r) => if hi : ↑i < k then h.succAbove (x ⟨↑i, hi⟩) else h",
+      "value_typed": "fun {r n : ℕ} (χ : (Fin r → Fin (n + 1)) → SignType) (h : Fin (n + 1)) (k : ℕ) (x : Fin k → Fin n) =>\n  χ fun (i : Fin r) => if hi : (↑i : ℕ) < k then h.succAbove (x ⟨(↑i : ℕ), hi⟩) else h"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.quotientLast",
+      "type": "{r n : ℕ} → ((Fin (r + 1) → Fin (n + 1)) → SignType) → (Fin r → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (χ : (Fin (r + 1) → Fin (n + 1)) → SignType) (x : Fin r → Fin n) =>\n  χ (Fin.snoc (Fin.castSucc ∘ x) (Fin.last n))"
+    },
+    {
+      "kind": "def",
+      "name": "RoudneffConjectureDim.signs",
+      "type": "{r n : ℕ} → (Fin n → Fin r → ℝ) → (Fin r → Fin n) → SignType",
+      "value": "fun {r n : ℕ} (v : Fin n → Fin r → ℝ) (x : Fin r → Fin n) => SignType.sign (Matrix.of fun (i : Fin r) => v (x i)).det",
+      "value_typed": "fun {r n : ℕ} (v : Fin n → Fin r → ℝ) (x : Fin r → Fin n) =>\n  (SignType.sign : ℝ → SignType)\n    ((Matrix.of : (Fin r → Fin r → ℝ) → Matrix (Fin r) (Fin r) ℝ) fun (i : Fin r) => v (x i)).det"
+    }
+  ],
+  "footguns": [
+    {
+      "declaration": "RoudneffConjectureDim.cellBound",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cellBound_large",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cellBound_pascal",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.completeCells",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.completeCells",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.contractionRank",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.cyclic_order",
+      "details": [
+        "HSub.hSub at Fin"
+      ],
+      "kind": "truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.deletionRank",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.dimension_five",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.doubleCells",
+      "details": [
+        "HDiv.hDiv",
+        "HDiv.hDiv at Nat"
+      ],
+      "kind": "division_operator"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.doubleCells",
+      "details": [
+        "Nat.card"
+      ],
+      "kind": "junk_value_api"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.noncyclic_step",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    },
+    {
+      "declaration": "RoudneffConjectureDim.theorem_B",
+      "details": [
+        "HSub.hSub at Nat"
+      ],
+      "kind": "nat_truncating_sub"
+    }
+  ],
+  "kind": "fidelity-packet",
+  "schema_version": 1,
+  "spec_module": "Challenge",
+  "theorems": [
+    {
+      "name": "RoudneffConjectureDim.cellBound_large",
+      "statement": "∀ (d n : ℕ), 1 ≤ d → 2 * d + 1 ≤ n → RoudneffConjectureDim.cellBound d n = ∑ i ∈ Finset.range (d - 1), (n - 1).choose i",
+      "statement_sha256": "30df4aba313314a12173d509ca82b6c745770ba1ab5e049c052cf566165b6ca1"
+    },
+    {
+      "name": "RoudneffConjectureDim.cellBound_pascal",
+      "statement": "∀ (d k : ℕ), 3 ≤ d → RoudneffConjectureDim.cellBound d (d + 1 + k) + RoudneffConjectureDim.cellBound (d - 1) (d + 1 + k) = RoudneffConjectureDim.cellBound d (d + 2 + k) + (d - 1).choose k + if k = 0 then 0 else (d - 2).choose (k - 1)",
+      "statement_sha256": "3b75edb925ef047a75ae8f314bc2cedc765c05246facafb9ca0f3b44811f4531"
+    },
+    {
+      "name": "RoudneffConjectureDim.cyclic_count",
+      "statement": "∀ (d n : ℕ), 2 ≤ d → d + 1 ≤ n → ∀ (χ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.Cyclic χ → RoudneffConjectureDim.Uniform χ ∧ RoudneffConjectureDim.completeCells χ = RoudneffConjectureDim.cellBound d n",
+      "statement_sha256": "41e107e31a4815f24ba21c34a59f1ade6e0e0ec5fdd90717ede6ae8db8d34196"
+    },
+    {
+      "name": "RoudneffConjectureDim.cyclic_exists",
+      "statement": "∀ (d n : ℕ), 2 ≤ d → d + 1 ≤ n → ∃ (v : Fin n → Fin (d + 1) → ℝ), RoudneffConjectureDim.Arrangement (RoudneffConjectureDim.signs v) ∧ RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.signs v)",
+      "statement_sha256": "d5ece5027035d4a332c7532b97885ca5b2cd5cb0f202983e64be1828c02e2e23"
+    },
+    {
+      "name": "RoudneffConjectureDim.cyclic_order",
+      "statement": "∀ {r n : ℕ} {χ : (Fin r → Fin (n + 1)) → SignType}, 2 ≤ r → r + 2 ≤ n + 1 → RoudneffConjectureDim.Chirotope χ → ∀ (ρ : Equiv.Perm (Fin (n + 1))) (w : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ ρ w → (∀ (e f : Fin (n + 1)), e ≠ f → (RoudneffConjectureDim.Inseparable χ (ρ e) (ρ f) ↔ f = e + 1 ∨ e = f + 1)) ∧ (∀ (σ : Equiv.Perm (Fin (n + 1))), (∃ (u : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ σ u) ↔ ∃ (k : Fin (n + 1)), (∀ (i : Fin (n + 1)), σ i = ρ (k + i)) ∨ ∀ (i : Fin (n + 1)), σ i = ρ (k - i)) ∧ ∀ (σ : Equiv.Perm (Fin (n + 1))) (u v : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ σ u → RoudneffConjectureDim.Alternates χ σ v → v = u ∨ v = -u",
+      "statement_sha256": "db3bff5015485bf96e6216cd6f4e38bac2413d2bbafc9b7e146157fc360cce49",
+      "statement_typed": "∀ {r n : ℕ} {χ : (Fin r → Fin (n + 1)) → SignType}, 2 ≤ r → r + 2 ≤ n + 1 → RoudneffConjectureDim.Chirotope χ → ∀ (ρ : Equiv.Perm (Fin (n + 1))) (w : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ ρ w → (∀ (e f : Fin (n + 1)), e ≠ f → (RoudneffConjectureDim.Inseparable χ ((ρ : Fin (n + 1) → Fin (n + 1)) e) ((ρ : Fin (n + 1) → Fin (n + 1)) f) ↔ f = e + 1 ∨ e = f + 1)) ∧ (∀ (σ : Equiv.Perm (Fin (n + 1))), (∃ (u : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ σ u) ↔ ∃ (k : Fin (n + 1)), (∀ (i : Fin (n + 1)), (σ : Fin (n + 1) → Fin (n + 1)) i = (ρ : Fin (n + 1) → Fin (n + 1)) (k + i)) ∨ ∀ (i : Fin (n + 1)), (σ : Fin (n + 1) → Fin (n + 1)) i = (ρ : Fin (n + 1) → Fin (n + 1)) (k - i)) ∧ ∀ (σ : Equiv.Perm (Fin (n + 1))) (u v : Fin (n + 1) → SignType), RoudneffConjectureDim.Alternates χ σ u → RoudneffConjectureDim.Alternates χ σ v → v = u ∨ v = -u"
+    },
+    {
+      "name": "RoudneffConjectureDim.cyclic_unique",
+      "statement": "∀ (d n : ℕ) (χ ψ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Cyclic χ → RoudneffConjectureDim.Cyclic ψ → RoudneffConjectureDim.Isomorphic χ ψ",
+      "statement_sha256": "af81381ab710fbee71ef709912b78907446e73ea2285bbc0c938edf93a7fdacf"
+    },
+    {
+      "name": "RoudneffConjectureDim.dimension_five",
+      "statement": "∀ (n : ℕ), 11 ≤ n → ∀ (χ : (Fin 6 → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.completeCells χ ≤ 1 + (n - 1) + (n - 1).choose 2 + (n - 1).choose 3 ∧ (RoudneffConjectureDim.completeCells χ = 1 + (n - 1) + (n - 1).choose 2 + (n - 1).choose 3 ↔ RoudneffConjectureDim.Cyclic χ)",
+      "statement_sha256": "e490ba191722a90a7088c5081e8caeda1a10ecbf89e2322abb90749bb186c2b5"
+    },
+    {
+      "name": "RoudneffConjectureDim.dimension_five_small",
+      "statement": "(∀ n ≥ 6, ∀ (χ : (Fin 6 → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.completeCells χ ≤ RoudneffConjectureDim.cellBound 5 n) ∧ RoudneffConjectureDim.cellBound 5 9 = 102 ∧ RoudneffConjectureDim.cellBound 5 10 = 132 ∧ RoudneffConjectureDim.cellBound 5 11 = 176",
+      "statement_sha256": "05606a5fba9db49f7f41dff6e983c8e628e48f6d808b11f8abf3369a0c0b7024"
+    },
+    {
+      "name": "RoudneffConjectureDim.finite_bounds",
+      "statement": "RoudneffConjectureDim.NoncyclicBound 3 7 5 ∧ RoudneffConjectureDim.NoncyclicBound 3 8 6 ∧ RoudneffConjectureDim.NoncyclicBound 3 9 7 ∧ RoudneffConjectureDim.NoncyclicBound 4 8 28 ∧ RoudneffConjectureDim.NoncyclicBound 4 9 34 ∧ RoudneffConjectureDim.NoncyclicBound 4 10 43 ∧ RoudneffConjectureDim.NoncyclicBound 5 9 98 ∧ RoudneffConjectureDim.NoncyclicBound 5 10 131 ∧ RoudneffConjectureDim.NoncyclicBound 5 11 174",
+      "statement_sha256": "19e495106051b71e51929dda06b59e01db5fe05efb730e2f3ac8be784375ae94"
+    },
+    {
+      "name": "RoudneffConjectureDim.glue_contractions",
+      "statement": "∀ {r n : ℕ} {χ : (Fin r → Fin (n + 1)) → SignType}, 4 ≤ r → RoudneffConjectureDim.Chirotope χ → RoudneffConjectureDim.Uniform χ → (∀ (e : Fin (n + 1)), RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.contraction χ e)) → RoudneffConjectureDim.Cyclic χ",
+      "statement_sha256": "9a91e7cc440a639c2acfb486d980a4dfb5bae67e939b312602671fabb7966b23"
+    },
+    {
+      "name": "RoudneffConjectureDim.glue_deletions",
+      "statement": "∀ {r n : ℕ} {χ : (Fin r → Fin (n + 1)) → SignType}, r + 4 ≤ n + 1 → RoudneffConjectureDim.Chirotope χ → RoudneffConjectureDim.Uniform χ → (∀ (e : Fin (n + 1)), RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.deletion χ e)) → RoudneffConjectureDim.Cyclic χ",
+      "statement_sha256": "60fc4596395521515fa45cfb20ebae28b89e4d2f8e6762211650291171acda8c"
+    },
+    {
+      "name": "RoudneffConjectureDim.low_corank_cyclic",
+      "statement": "∀ (r n : ℕ), n ≤ r + 2 → ∀ (χ : (Fin r → Fin n) → SignType), RoudneffConjectureDim.Chirotope χ → RoudneffConjectureDim.Uniform χ → RoudneffConjectureDim.Cyclic χ",
+      "statement_sha256": "bd0575f70fcd409666dd394fd9ec7ab2e7357c9213abe0ef23f66b89afbe4798"
+    },
+    {
+      "name": "RoudneffConjectureDim.minors_chirotope",
+      "statement": "∀ (r n : ℕ) (χ : (Fin r → Fin (n + 1)) → SignType), RoudneffConjectureDim.Chirotope χ → ∀ (e : Fin (n + 1)), RoudneffConjectureDim.Chirotope (RoudneffConjectureDim.deletion χ e) ∧ RoudneffConjectureDim.Chirotope (RoudneffConjectureDim.contraction χ e) ∧ (RoudneffConjectureDim.Uniform χ → RoudneffConjectureDim.Uniform (RoudneffConjectureDim.deletion χ e) ∧ RoudneffConjectureDim.Uniform (RoudneffConjectureDim.contraction χ e))",
+      "statement_sha256": "1d57c8211f0b92343d8023b66506a5faa91ff747e98cdacc876a433e9bfba2de"
+    },
+    {
+      "name": "RoudneffConjectureDim.noncyclic_step",
+      "statement": "∀ (d n : ℕ), 3 ≤ d → d + 4 ≤ n → ∀ (χ : (Fin (d + 1) → Fin (n + 1)) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.Uniform χ → ¬RoudneffConjectureDim.Cyclic χ → RoudneffConjectureDim.completeCells χ + (d - 1) ≤ RoudneffConjectureDim.cellBound d (n + 1) ∨ ∃ (ξ : (Fin (d + 1) → Fin (n + 1)) → SignType), RoudneffConjectureDim.Isomorphic χ ξ ∧ ¬RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.deleteLast ξ) ∧ ¬RoudneffConjectureDim.Cyclic (RoudneffConjectureDim.quotientLast ξ)",
+      "statement_sha256": "3b09fec724ec583c9d92c82eb40560d5481619102476c68f10bc83d0e9c43bd6"
+    },
+    {
+      "name": "RoudneffConjectureDim.nonsimple_lt",
+      "statement": "∀ (d n : ℕ), 2 ≤ d → d + 1 ≤ n → (∀ (ψ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound d n ∧ (RoudneffConjectureDim.completeCells ψ = RoudneffConjectureDim.cellBound d n → RoudneffConjectureDim.Cyclic ψ)) → ∀ (χ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Chirotope χ → ¬RoudneffConjectureDim.Uniform χ → RoudneffConjectureDim.completeCells χ < RoudneffConjectureDim.cellBound d n",
+      "statement_sha256": "e79fb696a807687705f2f622f36a5f9fe4e4c0b72244a73085b2094213f0767c"
+    },
+    {
+      "name": "RoudneffConjectureDim.pattern_extends",
+      "statement": "∀ {r n : ℕ} {χ : (Fin r → Fin n) → SignType}, 3 ≤ r → RoudneffConjectureDim.Chirotope χ → (∀ (x : Fin r → Fin n), StrictMono x → χ x = 1) → ∀ (z : Fin r → Fin n), Function.Injective z → ∀ (p : Fin r → SignType), (∀ (i : Fin r), p i ≠ 0) → ∃ (T : Fin n → SignType), RoudneffConjectureDim.Complete χ T ∧ ((∀ (i : Fin r), T (z i) = p i) ∨ ∃ (e : Fin n), ∀ (i : Fin r), Function.update T e (-T e) (z i) = p i)",
+      "statement_sha256": "26fc0480890e57c3ec0f73fdcc7547820d4cc151efd2d6868dbfefbf6c531c9d"
+    },
+    {
+      "name": "RoudneffConjectureDim.plane_cyclic",
+      "statement": "∀ (n : ℕ) (χ : (Fin 3 → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.Uniform χ → 0 < RoudneffConjectureDim.completeCells χ → RoudneffConjectureDim.Cyclic χ",
+      "statement_sha256": "627ebeca8a2f9d71082d2b01366fe87aece97ba745c58dd3ceea502281b43c30"
+    },
+    {
+      "name": "RoudneffConjectureDim.recursion",
+      "statement": "∀ (r n : ℕ), 1 ≤ n → ∀ (χ : (Fin r → Fin (n + 1)) → SignType), RoudneffConjectureDim.Chirotope χ → RoudneffConjectureDim.Uniform χ → ∀ (h : Fin (n + 1)), RoudneffConjectureDim.completeCells χ ≤ RoudneffConjectureDim.completeCells (RoudneffConjectureDim.deletion χ h) + RoudneffConjectureDim.doubleCells χ h ∧ RoudneffConjectureDim.doubleCells χ h ≤ RoudneffConjectureDim.completeCells (RoudneffConjectureDim.contraction χ h)",
+      "statement_sha256": "14472ad09c76cd5fddf9974cf79a9db57a16c7a9a6d99a6a163b8a5b7867b876"
+    },
+    {
+      "name": "RoudneffConjectureDim.signs_chirotope",
+      "statement": "∀ {r n : ℕ} (v : Fin n → Fin r → ℝ), (∃ (x : Fin r → Fin n), RoudneffConjectureDim.signs v x ≠ 0) → RoudneffConjectureDim.Chirotope (RoudneffConjectureDim.signs v)",
+      "statement_sha256": "0a138efb70ad7ef2f607021549ed430407f6d45fee052c29b33a43f3f5e8cd2c"
+    },
+    {
+      "name": "RoudneffConjectureDim.small_cases_suffice",
+      "statement": "(∀ (d n : ℕ), 2 ≤ d → d + 1 ≤ n → RoudneffConjectureDim.Extremal d n (RoudneffConjectureDim.cellBound d n)) ↔ ∀ (d n : ℕ), 2 ≤ d → d + 1 ≤ n → n ≤ 2 * d + 1 → RoudneffConjectureDim.Extremal d n (RoudneffConjectureDim.cellBound d n)",
+      "statement_sha256": "c6ff854a635a0d731be15c0aefb90206fb83763bfd93bf3f723b4beb5446a7a5"
+    },
+    {
+      "name": "RoudneffConjectureDim.theorem_A",
+      "statement": "∀ (d n : ℕ), 2 ≤ d → d ≤ 5 → d + 1 ≤ n → ∀ (χ : (Fin (d + 1) → Fin n) → SignType), RoudneffConjectureDim.Arrangement χ → RoudneffConjectureDim.completeCells χ ≤ RoudneffConjectureDim.cellBound d n ∧ (RoudneffConjectureDim.completeCells χ = RoudneffConjectureDim.cellBound d n ↔ RoudneffConjectureDim.Cyclic χ)",
+      "statement_sha256": "4e63fa645b64e3d38abb22ce7169ace332751a9e3fd967e311b525a4e784eb11"
+    },
+    {
+      "name": "RoudneffConjectureDim.theorem_B",
+      "statement": "∀ (d : ℕ), 3 ≤ d → (∀ m ≥ 2 * d + 1, ∀ (ψ : (Fin (d - 1 + 1) → Fin m) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound (d - 1) m) → (∀ (ψ : (Fin (d + 1) → Fin (2 * d + 1)) → SignType), RoudneffConjectureDim.Arrangement ψ → RoudneffConjectureDim.Uniform ψ → RoudneffConjectureDim.completeCells ψ ≤ RoudneffConjectureDim.cellBound d (2 * d + 1) ∧ (RoudneffConjectureDim.completeCells ψ = RoudneffConjectureDim.cellBound d (2 * d + 1) → RoudneffConjectureDim.Cyclic ψ)) → ∀ (n : ℕ), 2 * d + 1 ≤ n → RoudneffConjectureDim.Extremal d n (RoudneffConjectureDim.cellBound d n)",
+      "statement_sha256": "1a76d61b27823c5866afedda1387d28bc08062a6a48c2da9ef673e51251d4af5"
+    },
+    {
+      "name": "RoudneffConjectureDim.tope_iff_point",
+      "statement": "∀ {r n : ℕ} (v : Fin n → Fin r → ℝ), (∃ (x : Fin r → Fin n), RoudneffConjectureDim.signs v x ≠ 0) → ∀ (T : Fin n → SignType), RoudneffConjectureDim.Tope (RoudneffConjectureDim.signs v) T ↔ (∀ (e : Fin n), T e ≠ 0) ∧ ∃ (y : Fin r → ℝ), ∀ (e : Fin n), SignType.sign (∑ i : Fin r, v e i * y i) = T e",
+      "statement_sha256": "6187cce98fa6b7be9e1ce61ecbcdfbc68969fe55f7a1ee1b70051ae1493df941",
+      "statement_typed": "∀ {r n : ℕ} (v : Fin n → Fin r → ℝ), (∃ (x : Fin r → Fin n), RoudneffConjectureDim.signs v x ≠ 0) → ∀ (T : Fin n → SignType), RoudneffConjectureDim.Tope (RoudneffConjectureDim.signs v) T ↔ (∀ (e : Fin n), T e ≠ 0) ∧ ∃ (y : Fin r → ℝ), ∀ (e : Fin n), (SignType.sign : ℝ → SignType) (∑ i : Fin r, v e i * y i) = T e"
+    }
+  ]
+}

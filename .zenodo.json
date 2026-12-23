@@ -1,0 +1,64 @@
+{
+  "creators": [
+    {
+      "name": "Hughes, Tyler B.",
+      "orcid": "0000-0001-6221-9014"
+    }
+  ],
+  "title": "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement",
+  "description": "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. The dimension-four bound and the deletion and contraction inequality were known. The proof propagates uniqueness and checks the remaining finite extensions in the Lean kernel. In higher dimensions it gives a reduction to sizes at most 2d+1 across all dimensions. Lean proves 23 of 23 compared theorems in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five",
+  "upload_type": "software",
+  "access_right": "open",
+  "license": "apache-2.0",
+  "language": "eng",
+  "keywords": [
+    "Lean 4",
+    "formalized mathematics",
+    "oriented matroids",
+    "hyperplane arrangements",
+    "combinatorics"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five",
+      "relation": "isSupplementTo",
+      "resource_type": "other"
+    },
+    {
+      "identifier": "https://doi.org/10.1080/10586458.2024.2334379",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0012-365X(91)90375-C",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/j.jcta.2016.08.003",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.37236/4811",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/S0020-0190(99)00115-5",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1006/eujc.2000.0462",
+      "relation": "references",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.1016/0095-8956(78)90039-4",
+      "relation": "references",
+      "resource_type": "publication-article"
+    }
+  ],
+  "notes": "Generated and checked by AI systems; the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs. No human mathematician has yet refereed the proof."
+}

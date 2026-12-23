@@ -1,0 +1,27 @@
+{
+  "roles": {
+    "RoudneffConjectureDim.theorem_A": "core",
+    "RoudneffConjectureDim.dimension_five": "core",
+    "RoudneffConjectureDim.dimension_five_small": "core",
+    "RoudneffConjectureDim.theorem_B": "core",
+    "RoudneffConjectureDim.small_cases_suffice": "core",
+    "RoudneffConjectureDim.cyclic_count": "supporting",
+    "RoudneffConjectureDim.cyclic_exists": "supporting",
+    "RoudneffConjectureDim.cyclic_unique": "supporting",
+    "RoudneffConjectureDim.cellBound_large": "supporting",
+    "RoudneffConjectureDim.cellBound_pascal": "supporting",
+    "RoudneffConjectureDim.minors_chirotope": "supporting",
+    "RoudneffConjectureDim.recursion": "supporting",
+    "RoudneffConjectureDim.cyclic_order": "supporting",
+    "RoudneffConjectureDim.glue_deletions": "supporting",
+    "RoudneffConjectureDim.glue_contractions": "supporting",
+    "RoudneffConjectureDim.noncyclic_step": "supporting",
+    "RoudneffConjectureDim.low_corank_cyclic": "supporting",
+    "RoudneffConjectureDim.plane_cyclic": "supporting",
+    "RoudneffConjectureDim.pattern_extends": "supporting",
+    "RoudneffConjectureDim.nonsimple_lt": "supporting",
+    "RoudneffConjectureDim.finite_bounds": "supporting",
+    "RoudneffConjectureDim.signs_chirotope": "supporting",
+    "RoudneffConjectureDim.tope_iff_point": "supporting"
+  }
+}

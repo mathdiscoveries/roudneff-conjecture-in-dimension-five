@@ -1,0 +1,190 @@
+version: v0.4
+project:
+  name: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
+  description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. The dimension-four bound and the deletion and contraction inequality were known. The proof propagates uniqueness and checks the remaining finite extensions in the Lean kernel. In higher dimensions it gives a reduction to sizes at most 2d+1 across all dimensions. Lean proves 23 of 23 compared theorems in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
+  authors:
+  - Tyler B. Hughes
+  license: Apache-2.0
+  responsible_maintainers:
+  - Tyler B. Hughes
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 52C40
+sources:
+- title: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
+  authors:
+  - Tyler B. Hughes
+  id: https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five
+  type: paper
+  location: sources/proof.md
+  relationship: formalizes
+  author_endorsement: participated
+  note: "Theorems A and B are formalized for arrangements given by oriented matroids. The finite searches are replaced by a verified search in Lean."
+- title: "Roudneff's Conjecture in Dimension 4"
+  authors:
+  - Rangel Hernández-Ortiz
+  - Kolja Knauer
+  - Luis Pedro Montejano
+  - Manfred Scheucher
+  id: "https://arxiv.org/abs/2303.14212"
+  type: paper
+  location: "arXiv:2303.14212v1; Experimental Mathematics 34, 67-71, doi:10.1080/10586458.2024.2334379"
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: "Source of Conjecture 4.4, Question 1.2 and the question on the restriction to n at most 2d+1. It proves the bound in dimension four by a computer enumeration, which is not used here."
+- title: "On k-neighborly reorientations of oriented matroids"
+  authors:
+  - Rangel Hernández-Ortiz
+  - Kolja Knauer
+  - Luis Pedro Montejano
+  id: "https://arxiv.org/abs/2306.00414"
+  type: paper
+  location: "arXiv:2306.00414v2"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Theorem 4.1(c) gives a strict bound in rank six on nine elements. The bound used here is proved in Lean."
+- title: "New results on k-Roudneff's conjecture"
+  authors:
+  - Rangel Hernández
+  - Luis Pedro Montejano
+  id: "https://arxiv.org/abs/2509.20255"
+  type: paper
+  location: "arXiv:2509.20255v2"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Gives an asymptotic upper bound and records the cyclic uniqueness assertion as conjectured. It is not a hypothesis of the Lean theorems."
+- title: "Cells with many facets in arrangements of hyperplanes"
+  authors:
+  - Jean-Pierre Roudneff
+  id: "https://doi.org/10.1016/0012-365X(91)90375-C"
+  type: paper
+  location: "Discrete Mathematics 98 (1991), 185-191, doi:10.1016/0012-365X(91)90375-C"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Poses the original conjecture on the maximum number of complete cells. It is not a hypothesis of the Lean theorems."
+- title: "Sign variation, the Grassmannian, and total positivity"
+  authors:
+  - Steven N. Karp
+  id: "https://arxiv.org/abs/1503.05622"
+  type: paper
+  location: "arXiv:1503.05622; Journal of Combinatorial Theory, Series A 145 (2017), 308-339, doi:10.1016/j.jcta.2016.08.003"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Background for the uniform perturbation of an oriented matroid. The perturbation statement used here is proved in Lean."
+- title: "Roudneff's Conjecture for Lawrence Oriented Matroids"
+  authors:
+  - Luis Pedro Montejano
+  - Jorge Luis Ramírez-Alfonsín
+  id: "https://doi.org/10.37236/4811"
+  type: paper
+  location: "The Electronic Journal of Combinatorics 22(2) (2015), P2.3, doi:10.37236/4811"
+  relationship: background
+  author_endorsement: not-contacted
+  note: "Proves the conjectured bound for Lawrence oriented matroids. It is not a hypothesis of the Lean theorems."
+- title: "Cyclic arrangements and Roudneff's conjecture in the space"
+  authors:
+  - J. L. Ramírez Alfonsín
+  id: "https://doi.org/10.1016/S0020-0190(99)00115-5"
+  type: paper
+  location: "Information Processing Letters 71 (1999), 179-182, doi:10.1016/S0020-0190(99)00115-5"
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: "Proves the bound in dimension three from seven planes on. It is not a hypothesis of the Lean theorems."
+- title: "On Counting the k-face Cells of Cyclic Arrangements"
+  authors:
+  - D. Forge
+  - J. L. Ramírez Alfonsín
+  id: "https://doi.org/10.1006/eujc.2000.0462"
+  type: paper
+  location: "European Journal of Combinatorics 22 (2001), 307-312, doi:10.1006/eujc.2000.0462"
+  relationship: independently-proves
+  author_endorsement: not-contacted
+  note: "Computes the number of complete cells of cyclic arrangements. The count used here is proved in Lean."
+- title: Oriented matroids
+  authors:
+  - Jon Folkman
+  - Jim Lawrence
+  id: https://doi.org/10.1016/0095-8956(78)90039-4
+  type: paper
+  location: Journal of Combinatorial Theory, Series B 25 (1978), 199-236
+  relationship: background
+  author_endorsement: not-contacted
+  note: Topological interpretation only, outside the formal statements.
+related_formalizations: []
+status:
+  scope: "The proof library supplies the 23 compared theorems. None has an external hypothesis. Challenge.lean contains the comparison placeholders."
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    models: []
+    framework: AI systems
+    tool_setup: Lean 4 and Mathlib with GCP builds and Lean kernel checking.
+    cost:
+      wall_time: not tracked
+      spend_usd: not tracked
+      hardware: cloud build VM
+    prompting_notes: Formalize the supplied complete-cell argument.
+  spend_usd: not tracked
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+fidelity:
+  divergences: "Arrangements of pseudohyperplanes are represented by chirotopes, as in the definition of the problem. The topological representation theorem is not formalized."
+review:
+  status: unchecked
+  notes: No human mathematician has yet refereed the proof.
+alignment:
+  namespace: RoudneffConjectureDim
+  theorems:
+  - name: theorem_A
+    informal: "(Theorem A) For d from 2 to 5 and n at least d+1, every arrangement of n pseudohyperplanes in projective d-space, simple or not, has at most C_d(n) complete cells, with equality exactly for the cyclic arrangement."
+  - name: dimension_five
+    informal: "In dimension five and for n at least 11 the bound is 1 + (n-1) + C(n-1,2) + C(n-1,3), with equality exactly for the cyclic arrangement."
+  - name: dimension_five_small
+    informal: "In dimension five the bound C_5(n) holds for all n at least 6, and its values at 9, 10 and 11 are 102, 132 and 176."
+  - name: theorem_B
+    informal: "(Theorem B) For d at least 3, the bound for simple arrangements in dimension d-1 from 2d+1 elements on and the bound with uniqueness for simple arrangements of 2d+1 elements in dimension d imply the bound with uniqueness for all arrangements of n at least 2d+1 elements in dimension d."
+  - name: small_cases_suffice
+    informal: "The conjecture for all d at least 2 and n at least d+1 is equivalent to its cases with n at most 2d+1."
+  - name: cyclic_count
+    informal: "For d at least 2 and n at least d+1 every cyclic arrangement is simple and has exactly C_d(n) complete cells."
+  - name: cyclic_exists
+    informal: "For d at least 2 and n at least d+1 some hyperplanes in real projective d-space form a cyclic arrangement."
+  - name: cyclic_unique
+    informal: "Two cyclic arrangements of the same size and dimension are isomorphic."
+  - name: cellBound_large
+    informal: "For n at least 2d+1 and d at least 1 the number C_d(n) is the sum of C(n-1,i) for i from 0 to d-2."
+  - name: cellBound_pascal
+    informal: "For d at least 3 the numbers C_d(n) satisfy the recursion C_d(n-1) + C_{d-1}(n-1) = C_d(n) up to two explicit binomial coefficients."
+  - name: minors_chirotope
+    informal: "The deletion and the contraction of an oriented matroid at any element, including loops and coloops, are oriented matroids, and they are uniform if it is."
+  - name: recursion
+    informal: "(Lemma 1) For a uniform oriented matroid M of any rank on at least two elements and any element h, let two(h) be the number of complete cells of the deletion for which both extensions to h are complete. The number of complete cells of M is at most that of the deletion plus two(h), and two(h) is at most the number of complete cells of the contraction."
+  - name: cyclic_order
+    informal: "(Lemma 4) In a cyclic oriented matroid of rank r at least 2 on at least r+2 elements the inseparable pairs are the neighbours in its cyclic order. The orders in which some reorientation is alternating are the rotations and reflections of one of them, and the reorientation is unique up to reversing all elements."
+  - name: glue_deletions
+    informal: "(Lemma 5) A uniform oriented matroid of rank r on at least r+4 elements is cyclic if all its deletions are cyclic."
+  - name: glue_contractions
+    informal: "(Lemma 6) A uniform oriented matroid of rank at least 4 is cyclic if all its contractions are cyclic."
+  - name: noncyclic_step
+    informal: "For d at least 3 a noncyclic simple arrangement of at least d+5 elements has at most C_d - (d-1) complete cells, or after relabelling its deletion and contraction at the last element are both noncyclic."
+  - name: low_corank_cyclic
+    informal: "(Lemma 3) Every uniform oriented matroid of rank r on at most r+2 elements is cyclic, for every rank r."
+  - name: plane_cyclic
+    informal: "A simple arrangement of pseudolines with a complete cell is cyclic."
+  - name: pattern_extends
+    informal: "(Lemma 8) In the alternating oriented matroid of rank r at least 3, every sign pattern on r elements is the restriction of a complete tope, or of a complete tope with one element reversed."
+  - name: nonsimple_lt
+    informal: "For d at least 2 and n at least d+1, if simple arrangements satisfy the bound with uniqueness, then every nonuniform oriented matroid of rank d+1 on n elements, with loops and parallel elements allowed, has fewer than C_d(n) complete cells."
+  - name: finite_bounds
+    informal: "Noncyclic simple arrangements of 7, 8 and 9 elements in dimension three have at most 5, 6 and 7 complete cells, of 8, 9 and 10 elements in dimension four at most 28, 34 and 43, and of 9, 10 and 11 elements in dimension five at most 98, 131 and 174."
+  - name: signs_chirotope
+    informal: "The determinant signs of real vectors spanning the space form a chirotope."
+  - name: tope_iff_point
+    informal: "For real vectors spanning the space, a sign vector is a tope exactly when it is the sign vector of a point on none of the hyperplanes."
