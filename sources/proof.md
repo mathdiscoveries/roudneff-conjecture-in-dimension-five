@@ -4,11 +4,14 @@ The definitions and statements are in `target.md`. The proof has a structural
 part (Sections 1–4), a finite computation (Section 5, carried out by
 Reported external computations (not included in this standalone package)) and the conclusion (Section 6).
 
-**Idea.** Deleting a pseudohyperplane h loses at most as many complete cells as
-the arrangement induced on h has. The numbers C_d(n) satisfy the same recursion
-with equality for n ≥ 2d+2. An extremal arrangement therefore has only extremal
-deletions, and an oriented matroid all of whose deletions are cyclic is itself
-cyclic. The same comparison, applied to an arrangement that is not cyclic,
+**Idea.** For a uniform arrangement on at least two elements, deleting h
+loses at most as many complete cells as the contraction at h has. For d ≥ 3
+and n ≥ 2d+2 the cyclic bounds satisfy the corresponding equality. Under
+the hypotheses of Theorem B, the induction in Section 6 then forces each
+deletion of an extremal uniform arrangement to attain its bound. For a
+uniform oriented matroid of rank r ≥ 2 on at least r+4 elements, cyclicity
+of all deletions implies cyclicity of the matroid. The same comparison,
+applied to an arrangement that is not cyclic,
 shows that near-extremal arrangements have near-extremal deletions, which makes
 the remaining finite cases small enough to search exhaustively.
 
@@ -43,7 +46,7 @@ Facts used (reference [B]: Björner, Las Vergnas, Sturmfels, White, Ziegler,
   hence cyclic.
 * (Q5) Uniform oriented matroids of rank 2 are realizable by vectors in the
   plane.
-* (Q6) κ(A_{d+1}(n)) = C_d(n) for n ≥ d+1 (Forge and Ramírez Alfonsín, quoted in
+* (Q6) κ(A_{d+1}(n)) = C_d(n) for d ≥ 2 and n ≥ d+1 (Forge and Ramírez Alfonsín, quoted in
 arXiv:2303.14212v1, Section 1). Reported external computations (not included in this standalone package) recounts all instances with
   d ≤ 5, n ≤ 11.
 * (Q7) Every oriented matroid M is a weak-map image of a uniform oriented
@@ -53,7 +56,8 @@ arXiv:2303.14212v1, Section 1). Reported external computations (not included in 
 
 ## 1. The recursion
 
-**Lemma 1.** Let M be uniform and h ∈ E. Let two(h) be the number of pairs ±T
+**Lemma 1.** Let M be uniform on a set E of at least two elements and let h ∈
+E. Let two(h) be the number of pairs ±T
 of complete topes T of M\h for which both extensions (T,+), (T,−) are complete
 in M. Then
 
@@ -92,11 +96,12 @@ C(d−1,k−1) + C(d−2,k−2). For n ≥ 2d+2 we have k−1 > d−1 and k−2 
 into an open half-plane and order them by angle; then χ = + on increasing
 pairs. Ranks 0 and 1 are trivial. Apply (Q4). ∎
 
-Call e, f *inseparable* in N if X_eX_f takes the same value on all circuits X
+Call distinct e, f *inseparable* in N if X_eX_f takes the same value on all circuits X
 containing both. This does not depend on the reorientation.
 
 **Lemma 4.** Let N be cyclic of rank r ≥ 2 on m ≥ r+2 elements, with order
-1,…,m in which some reorientation is alternating. Then e, f are inseparable iff
+1,…,m in which some reorientation is alternating. Then distinct e, f are
+inseparable iff
 they are neighbours in the cyclic order 1,2,…,m,1. Hence N determines this
 cyclic order up to reversal. Moreover, for every linear order obtained by
 cutting the cyclic order at any place, in either direction, there is a

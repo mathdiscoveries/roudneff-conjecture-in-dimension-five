@@ -13,7 +13,7 @@ number in rank r (`cyclic r n`, equal to `cellBound (r-1) n`).
 A uniform chirotope is determined by its values on increasing r-tuples. The
 proof stores them as a function on finite sets of labels with values in ZMod 2
 (`table`), which satisfies the three-term Grassmann–Plücker condition
-(`UniformGP`, theorem `table_gp`). `Noncyclic` tables correspond to noncyclic
+(`UniformGP`, theorem `table_gp`). For r ≥ 3, `Noncyclic` tables correspond to noncyclic
 chirotopes (`cyclic_iff`), and the counts agree (`cells_uniform`). Deletion of
 the last label leaves the table unchanged on the smaller sets. Contraction is
 `contractLast`.
@@ -21,7 +21,8 @@ the last label leaves the table unchanged on the smaller sets. Contraction is
 ## 2. Recursion
 
 The compared theorem `recursion` is Lemma 1 with both of its inequalities, for
-any element h. Its proof (`double_bounds`) is the one in `proof.md`, carried out
+any element h of a uniform oriented matroid on at least two elements.
+Its proof (`double_bounds`) is the one in `proof.md`, carried out
 directly on sign vectors. The minors are defined for every element
 (`deletion`, `contraction`). If h is a coloop, M\h has rank r−1 and its
 chirotope is x ↦ χ(x,h). If h is a loop, M/h has rank r and is the restriction of
@@ -42,8 +43,9 @@ chirotopes. Lemma 2 is `cellBound_pascal`.
 `proof.md` recovers a cyclic order from the deletions (Lemma 5) and from the
 contractions (Lemma 6, by duality). Lean proves a joint version.
 
-* `glue`: normalized alternating charts on at least four deletions, with three
-  common anchors, fit together off the bases that contain all deleted labels.
+* `glue` assumes r ≥ 2 and n ≥ r+4. Normalized alternating charts on
+  at least four deletions, with three distinct common anchors outside
+  the deleted labels, agree off the bases containing all deleted labels.
 * `dichotomy`: let r and n−r both be at least four. A noncyclic uniform table
   either differs from an alternating table on the r-subsets forming one
   interval error, or has a label whose deletion is noncyclic both in the table
@@ -53,7 +55,7 @@ contractions (Lemma 6, by duality). Lean proves a joint version.
   isomorphic to the cyclic table with one basis sign reversed, and it has at
   most C_r(n) − (r−2) complete cells.
 
-Together, for n ≥ r+4, a noncyclic uniform M has κ(M) ≤ C_r(n) − (d−1), or
+Together, for r ≥ 4 and n ≥ r+4, a noncyclic uniform M has κ(M) ≤ C_r(n) − (d−1), or
 after relabelling M\h and M/h are both noncyclic for the last label h. This is
 the compared theorem `noncyclic_step`. The main proof uses only this statement.
 
@@ -74,7 +76,8 @@ Lemmas 4, 5 and 6 are also compared theorems.
 
 The compared theorem `low_corank_cyclic` is Lemma 3. For r ≥ 3 it is
 `corank_two`: a uniform table with n ≤ r+2 is cyclic, by duality and an ordering
-in rank two. For r ≤ 2 the ordering applies directly (`cyclic_low_rank`). `no_rank_three` is Lemma 7: a noncyclic uniform table
+in rank two. For r ≤ 2 the ordering applies directly (`cyclic_low_rank`).
+`no_rank_three` is Lemma 7: a noncyclic uniform table
 of rank three has no complete cell.
 
 ## 5. Nonsimple arrangements (Lemmas 8 and 9)
@@ -91,12 +94,21 @@ itself is the compared theorem `pattern_extends`, proved with the same words.
 
 ## 6. The finite search (in place of F1 to F9)
 
-`proof.md` starts from cyclic deletions. Lean starts from noncyclic
-contractions, which exist by the dual of Lemma 5 for corank three
-(`con_last`). A certificate directs a search over all tables that extend a
-given contraction or deletion. The checker `run` is proved sound for every
-certificate (`run_sound`), and the kernel evaluates it. The search uses the
-three-term condition and the same counting bound as Section 5.1 of `proof.md`.
+`proof.md` starts from cyclic deletions. The Lean search in corank three
+begins with rank three on six labels. The contraction at the last label
+has rank two on five labels and is cyclic. In `class_three` the proof
+puts this contraction in alternating form (`tab 0`) and applies `run_three`
+to its extensions. In ranks four through six, `con_last` applies to each
+noncyclic uniform table of corank three and gives a label whose
+contraction is noncyclic. Moving that label last reduces the search to extensions
+of the preceding rank's representatives. The rank-six search on ten
+labels instead extends the deletions specified in the last row below.
+A certificate directs the search over extensions of each fixed minor.
+All tables below satisfy the uniform three-term condition (`UniformGP`).
+For 2 to 10 labels, `run_sound` applies to a table meeting the contraction
+cap and covered by the current search state or a branch on its stack.
+A successful run puts its count below the cutoff or identifies it up to
+similarity with a listed table. The kernel checks the supplied certificates.
 
 | Rank | Elements | Result | Theorem |
 |---:|---:|---|---|
@@ -104,7 +116,7 @@ three-term condition and the same counting bound as Section 5.1 of `proof.md`.
 | 4 | 7 | every noncyclic table is equivalent to one of 10 | `class_four` |
 | 5 | 8 | every noncyclic table is equivalent to one of 134 | `class_five` |
 | 5 | 8 | noncyclic tables have at most 28 complete cells | `five_eight` |
-| 6 | 9 | fewer than 98 complete cells, or equivalent to one of 11 | `class_six` |
+| 6 | 9 | each noncyclic table has fewer than 98 complete cells or is equivalent to one of 11 | `class_six` |
 | 6 | 9 | noncyclic tables have at most 98 complete cells | `six_nine` |
 | 6 | 10 | fewer than 132 if the deletion is one of the 11 and the contraction has at most 34 | `six_ten_last` |
 
@@ -113,10 +125,12 @@ complete.
 
 ## 7. The bound for ranks three to six (Theorem A)
 
-`deficit_induction` proves C_r(n) − κ(M) ≥ g_r(n) for noncyclic uniform M,
-where g is defined by a recursion (`gap`). The only inputs are the strict
-bounds at n = r+3 in ranks five and six from Section 6. The number g_r(n) is
-positive for r ≤ 5 and all n ≥ r+3, and for r = 6 and n ≥ 13. The remaining
+For r ≥ 3 and n ≥ r+3, `deficit_induction` proves C_r(n) − κ(M) ≥ g_r(n)
+for noncyclic uniform M, with g defined by `gap`. It assumes strict bounds
+at corank three in ranks 5 through min(r,7) and uses a rank-four check
+internally. For Theorem A, r ≤ 6, so Section 6 supplies all the required
+bounds. The number g_r(n) is positive for 3 ≤ r ≤ 5 and all n ≥ r+3, and for r
+= 6 and n ≥ 13. The remaining
 cases are r = 6 with n = 9, 10, 11, 12.
 
 * n = 9 is `six_nine`: 98 < 102.
@@ -132,16 +146,19 @@ cases are r = 6 with n = 9, 10, 11, 12.
 
 ## 8. Theorem B
 
-Let M be uniform and noncyclic of rank r = d+1 on n+1 ≥ 2d+2 elements. By
+Assume the two hypotheses of Theorem B for d ≥ 3. Let M be uniform
+and noncyclic of rank r = d+1 on n+1 ≥ 2d+2 elements. By
 Section 3 either d−1 ≥ 1 cells are missing, or M\h and M/h are noncyclic. In
 the second case κ(M\h) < C_d(n) by induction and κ(M/h) ≤ C_{d−1}(n) by
-assumption 1. By `cellBound_pascal` the sum of the two numbers is C_d(n+1), so
+assumption 1. Since `cellBound_pascal` gives C_d(n) + C_{d−1}(n) = C_d(n+1),
+the sum of the minor counts is strictly below C_d(n+1). Thus
 κ(M) < C_d(n+1). `restriction` is this induction, together with Section 5 for
 nonsimple arrangements. `restriction_iff` gives the equivalence in
 `small_cases_suffice`.
 
 ## 9. The cyclic count
 
-Fact (Q6) is proved. The topes of the alternating table are the words with at
+For d ≥ 2 and n ≥ d+1, `cyclic_count` proves (Q6). The topes of the
+alternating table are the words with at
 most r−1 sign changes, and `cyclic_all_sizes` counts the complete ones. Real
 points on the moment curve give the arrangement in `cyclic_exists`.

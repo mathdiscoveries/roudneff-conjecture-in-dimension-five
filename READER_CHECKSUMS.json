@@ -28,18 +28,18 @@
     },
     {
       "path": "RoudneffConjectureDim/fidelity.json",
-      "source_sha256": "aa4dff6d2106c6e6be10abf12c71ac86027eca53db2d66e5754022abb3c35779",
+      "source_sha256": "1f4a55aff98f9daacdae956011f5a8e43616d02b8562fd32db138e8c08e47d33",
       "source_lines": 404,
-      "reader_sha256": "31b662ed00f687cb775c41fb1051b20f44534725782a548e49005d5a99efdf48",
-      "reader_lines": 363,
+      "reader_sha256": "e41e31dde8a02f6e6909401e7109f0870b69893f6b5f39efe10c520426682918",
+      "reader_lines": 386,
       "summary": "standalone reader metadata export; reader prose normalized"
     },
     {
       "path": "RoudneffConjectureDim/receipt.json",
-      "source_sha256": "b81e09a18bcc4147c721436083f20681b874da698742dd2497216331edcfd6b6",
-      "source_lines": 5666,
-      "reader_sha256": "cc4cfd5c3fb17b61cb78edbbfa924332f59e1263096a2c0eae070ac9875a4870",
-      "reader_lines": 5281,
+      "source_sha256": "4683739b275ae478467360c210bb043d97b1ae617af611e592a1fc245bdfb79b",
+      "source_lines": 5669,
+      "reader_sha256": "1c0aad193ef853ddc83f4ae54ac6a4e05b7b3430b72e827e7f5d02e11d5084f2",
+      "reader_lines": 5282,
       "summary": "standalone reader metadata export"
     },
     {
@@ -60,10 +60,10 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "f73438025fe7d790e79c3f45c9671223952ef7ccf46614041ada651f99c4f590",
-      "source_lines": 391,
-      "reader_sha256": "f1d7dec910aef32bc1f9f7645b57e372bda0b4903174583d7d33d343d4a1020e",
-      "reader_lines": 391,
+      "source_sha256": "a1d254a2ca7a9897e1846cfcf8935a10a7ec82ecc40345779ea03174b9259ec9",
+      "source_lines": 396,
+      "reader_sha256": "e06c282d6f977b01781821185c2c813a544f58ff9ac7ee7b0fde18bdc32974a2",
+      "reader_lines": 396,
       "summary": "standalone reader metadata export"
     }
   ]
