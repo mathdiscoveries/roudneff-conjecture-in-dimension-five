@@ -112,7 +112,8 @@ end
 
 variable {E : Finset ℕ} {r n : ℕ} {χ : Finset ℕ → ZMod 2}
 
-/-- If every deletion has a chart then the whole table has one. -/
+/-- In rank `r ≥ 3` and on at least `r+4` elements, if every deletion has a chart then
+the whole table has one. -/
 lemma join_deletions (hr : 3 ≤ r) (hm : r+4 ≤ E.card) (h : ∀ i ∈ E, AltDel E r χ i) :
     ¬ Noncyclic E r χ := by
   intro nc

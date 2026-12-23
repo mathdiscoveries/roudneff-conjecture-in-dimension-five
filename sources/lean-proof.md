@@ -51,9 +51,9 @@ contractions (Lemma 6, by duality). Lean proves a joint version.
   interval error, or has a label whose deletion is noncyclic both in the table
   and in its dual. In the second case the deletion and the contraction at that
   label are both noncyclic.
-* `interval_sim`, `mutation_bound`: the table with one interval error is
-  isomorphic to the cyclic table with one basis sign reversed, and it has at
-  most C_r(n) − (r−2) complete cells.
+* `interval_sim`, `mutation_bound`: for r ≥ 4 and n ≥ r+3, a table with one
+  interval error is isomorphic to the cyclic table with one basis sign reversed,
+  and it has at most C_r(n) − (r−2) complete cells.
 
 Together, for r ≥ 4 and n ≥ r+4, a noncyclic uniform M has κ(M) ≤ C_r(n) − (d−1), or
 after relabelling M\h and M/h are both noncyclic for the last label h. This is
@@ -94,7 +94,8 @@ itself is the compared theorem `pattern_extends`, proved with the same words.
 
 ## 6. The finite search (in place of F1 to F9)
 
-`proof.md` starts from cyclic deletions. The Lean search in corank three
+`proof.md` starts from cyclic deletions, except in F9, which starts from the
+solutions of F7. The Lean search in corank three
 begins with rank three on six labels. The contraction at the last label
 has rank two on five labels and is cyclic. In `class_three` the proof
 puts this contraction in alternating form (`tab 0`) and applies `run_three`

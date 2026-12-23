@@ -71,7 +71,7 @@ lemma cells_uniform (hr : 3 ≤ r) (h : Chirotope χ) (hu : Uniform χ) :
   have := h.le
   rw [completeCells_eq χ (by omega),projTopes_uniform h hu,number]
 
-/-- A cyclic arrangement has the cyclic number of complete cells. -/
+/-- A cyclic arrangement of rank at least three has the cyclic number of complete cells. -/
 theorem cyclic_cells {r n : ℕ} {χ : (Fin r → Fin n) → SignType}
     (hr : 3 ≤ r) (h : Chirotope χ) (k : Cyclic χ) :
     (completeCells χ : ℤ) = cyclic r n := by
@@ -206,7 +206,8 @@ lemma nonuniform_loss {η : (Fin r → Fin n) → SignType} (hr : 3 ≤ r) (h : 
   rw [isoχ.completeCells,completeCells_eq _ (by omega)]
   exact pattern_loss r n _ hr hn inside x f hx inc bounds absent
 
-/-- Corank at most two: only cyclic arrangements reach the cyclic count. -/
+/-- In rank `r ≥ 3` and corank at most two, a noncyclic chirotope has at least `r-2`
+complete cells fewer than the cyclic count. -/
 theorem low_corank {r n : ℕ} {χ : (Fin r → Fin n) → SignType}
     (hr : 3 ≤ r) (hn : n ≤ r+2) (h : Chirotope χ) (nc : ¬ Cyclic χ) :
     (completeCells χ : ℤ) ≤ cyclic r n - ((r:ℤ)-2) := by
@@ -217,9 +218,10 @@ theorem low_corank {r n : ℕ} {χ : (Fin r → Fin n) → SignType}
   obtain ⟨η,hη,uη,ext,sub⟩ := uniform_perturbation h
   exact nonuniform_loss hr h hu hη (all hη uη) ext sub
 
-/-- Every noncyclic arrangement loses at least `gap r n` complete cells. The
-hypothesis `small` is the strict bound for uniform tables of corank three in ranks
-five to seven; it is void for `r ≤ 4`, and the module `Five` proves it for `r ≤ 6`. -/
+/-- In rank `r ≥ 3` and on at least `r+3` elements, every noncyclic arrangement loses at
+least `gap r n` complete cells. The hypothesis `small` is the strict bound for
+noncyclic uniform tables of corank three in ranks five to seven; it is void for
+`r ≤ 4`, and the module `Five` proves it for `r ≤ 6`. -/
 theorem perturbation_bound {r n : ℕ} {χ : (Fin r → Fin n) → SignType}
     (hr : 3 ≤ r) (hn : r+3 ≤ n)
     (small : ∀ s ≤ r, ∀ c, 5 ≤ s → s ≤ 7 → Attains s (s+3) c → (c:ℤ) < cyclic s (s+3))
@@ -303,7 +305,9 @@ theorem cyclic_example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) :
   refine ⟨S.orderEmbOfFin size,by rw [pos _ (S.orderEmbOfFin size).strictMono]; decide,?_,?_⟩ <;>
     rw [range_orderEmbOfFin] <;> exact sub (by simp)
 
-/-- An arrangement with exactly one negative increasing basis is not cyclic. -/
+/-- In rank `r ≥ 3` and on at least `r+3` elements, a uniform chirotope is not cyclic if
+some labelling and reorientation makes the first `r` elements its only negative
+increasing basis. -/
 theorem OneNegative.noncyclic (hr : 3 ≤ r) (hn : r+3 ≤ n) (h : Chirotope χ) (hu : Uniform χ)
     (k : OneNegative χ) : ¬ Cyclic χ := by
   rw [cyclic_iff hr h hu,not_not]

@@ -11,7 +11,8 @@ public import Mathlib.Data.Nat.Notation
 
 Each number stores a sign table, one binary digit for each subset of the ground
 set. `three`, `four` and `five` list tables of ranks 3, 4 and 5 on 6, 7 and 8
-elements. `six` lists the tables of rank 6 on 9 elements with 98 cells. The
+elements. `six` lists tables of rank 6 on 9 elements, and every noncyclic uniform
+table of that size with at least 98 complete cells is equivalent to one of them. The
 lists enter the proofs only through the checked searches. -/
 
 @[expose] public section

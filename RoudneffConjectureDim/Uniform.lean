@@ -57,9 +57,9 @@ theorem coords {r n : ℕ} {χ : Finset ℕ → ZMod 2} (hr : 3 ≤ r) (hn : r <
     (err : IntervalError (range n) r χ) : number r n χ = number r n (singleFlip r) :=
   (interval_sim hr hn err).number.symm
 
-/-- Every noncyclic uniform sign table loses at least `gap r n` complete
-cells, given strict bounds at corank three in ranks five to seven up to rank `r`.
-The module `Small` proves the bounds in ranks five and six. -/
+/-- In rank `r ≥ 3` and on at least `r+3` elements, every noncyclic uniform sign
+table loses at least `gap r n` complete cells, given strict bounds at corank
+three in ranks five to seven up to rank `r`. The module `Small` proves the bounds in ranks five and six. -/
 theorem deficit_induction (r n c : ℕ)
     (small : ∀ s ≤ r, ∀ c, 5 ≤ s → s ≤ 7 → Attains s (s+3) c → (c:ℤ) < cyclic s (s+3))
     (hr : 3 ≤ r) (hn : r+3 ≤ n) (hc : Attains r n c) :
@@ -122,8 +122,9 @@ theorem deficit_induction (r n c : ℕ)
     have hstep := minor_step r n (by omega) (by omega)
     omega
 
-/-- Eventual comparison of every uniform sign table with the two explicit
-extremal families, and the equality case. -/
+/-- In rank `r ≥ 4` and from the threshold `b` on, every noncyclic uniform sign table has
+at most as many complete cells as the two explicit families, given `small` as above.
+Above the threshold only tables equivalent to the single flip attain this number. -/
 theorem eventual_comparison (r b n : ℕ)
     (small : ∀ s ≤ r, ∀ c, 5 ≤ s → s ≤ 7 → Attains s (s+3) c → (c:ℤ) < cyclic s (s+3))
     (hr : 4 ≤ r) (hb : Starts r b) (hn : b ≤ n) :

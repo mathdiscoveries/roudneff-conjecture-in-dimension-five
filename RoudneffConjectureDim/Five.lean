@@ -10,10 +10,11 @@ public import RoudneffConjectureDim.Main
 
 /-! # Projective dimensions two to five
 
-A noncyclic uniform table either is one basis flip away from the cyclic one or
-has a deletion and a contraction which are both noncyclic. Induction on the
-number of elements, started by the checked searches, gives the strict bound for
-every uniform table of rank at most six, and perturbation removes uniformity. -/
+In rank `r ≥ 4` and on at least `r+4` elements, a noncyclic uniform table either is
+one basis flip away from the cyclic one, up to isomorphism, or has a deletion and a
+contraction by the same element which are both noncyclic. Induction on the number of
+elements, started by the checked searches, gives the strict bound for every
+noncyclic uniform table of rank three to six, and perturbation removes uniformity. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
@@ -24,8 +25,9 @@ def Strict (r n : ℕ) : Prop :=
   ∀ χ : Finset ℕ → ZMod 2, UniformGP (range n) r χ → Noncyclic (range n) r χ →
     (number r n χ : ℤ) < cyclic r n
 
-/-- A noncyclic uniform table loses `r-2` complete cells or, after a relabelling,
-its last deletion and contraction are both noncyclic. -/
+/-- In rank `r ≥ 4` and on at least `r+4` elements, a noncyclic uniform table loses at
+least `r-2` complete cells or, after a relabelling, its last deletion and
+contraction are both noncyclic. -/
 theorem split {r n : ℕ} {χ : Finset ℕ → ZMod 2} (hr : 4 ≤ r) (hn : r+3 ≤ n)
     (gp : UniformGP (range (n+1)) r χ) (nc : Noncyclic (range (n+1)) r χ) :
     (number r (n+1) χ : ℤ) ≤ cyclic r (n+1) - ((r:ℤ)-2) ∨
@@ -140,7 +142,8 @@ theorem six_twelve (gp : UniformGP (range 12) 6 χ) (nc : Noncyclic (range 12) 6
 
 end
 
-/-- The strict bound for every uniform table of rank three to six. -/
+/-- The strict bound for every noncyclic uniform table of rank three to six and corank
+at least three. -/
 theorem strict_six (r n : ℕ) (hr : 3 ≤ r) (h₆ : r ≤ 6) (hn : r+3 ≤ n) : Strict r n := by
   intro χ gp nc
   by_cases big : r ≤ 5 ∨ 13 ≤ n
@@ -162,8 +165,9 @@ theorem strict_six (r n : ℕ) (hr : 3 ≤ r) (h₆ : r ≤ 6) (hn : r+3 ≤ n) 
     have : cyclic 6 12 = 232 := by decide +kernel
     omega
 
-/-- The strict bound for uniform chirotopes gives the bound and the uniqueness
-for every arrangement, simple or not. -/
+/-- In rank `r ≥ 3` the strict bound for noncyclic uniform chirotopes, needed only for
+`n ≥ r+3`, gives the bound and the uniqueness for every arrangement of `n ≥ r`
+elements, simple or not. -/
 theorem conjecture_of_uniform {r n : ℕ} (hr : 3 ≤ r) (hn : r ≤ n)
     (uni : r+3 ≤ n → ∀ η : (Fin r → Fin n) → SignType, Chirotope η → Uniform η →
       ¬ Cyclic η → (completeCells η : ℤ) < cyclic r n) : Conjecture r n := by

@@ -9,9 +9,10 @@ public import RoudneffConjectureDim.Five
 
 /-! # Restriction to at most `2d+1` hyperplanes
 
-The last deletion and contraction of a uniform chirotope are uniform
-chirotopes, and Pascal's rule adds up their bounds. So the conjecture for all
-sizes follows from the sizes up to `2d+1`. -/
+The last deletion and contraction of a uniform chirotope with more elements than
+its rank are uniform chirotopes. From `2d+2` elements on, Pascal's rule adds up
+their bounds. So the conjecture for all dimensions `d ≥ 2` and all sizes follows
+from the sizes up to `2d+1` in all these dimensions. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
@@ -133,8 +134,9 @@ lemma uniform_arrangement {χ : (Fin r → Fin n) → SignType} (hr : 2 ≤ r) (
 
 end
 
-/-- Complete cells of a simple arrangement are at most those of a deletion and
-the contraction at the same element together. -/
+/-- In rank `r ≥ 4` and on more than `r` elements, the complete cells of a simple
+arrangement are at most those of the deletion and the contraction of the last
+element together. -/
 theorem cells_recursion {s n : ℕ} (hs : 3 ≤ s) (hn : s+1 ≤ n)
     (χ : (Fin (s+1) → Fin (n+1)) → SignType) (h : Chirotope χ) (hu : Uniform χ) :
     completeCells χ ≤ completeCells (deleteLast χ) + completeCells (quotientLast χ) := by
@@ -150,8 +152,9 @@ theorem cells_recursion {s n : ℕ} (hs : 3 ≤ s) (hn : s+1 ≤ n)
     number (s+1) n (table χ) + number s n (contractLast n (table χ)) := last_bound s n _ (by omega)
   omega
 
-/-- A noncyclic simple arrangement either has `r-2` cells fewer than the cyclic
-one, or some element has both its deletion and its contraction noncyclic. -/
+/-- In rank `r ≥ 4` a noncyclic simple arrangement of at least `r+4` elements either has
+at least `r-2` complete cells fewer than the cyclic one, or some element has both
+its deletion and its contraction noncyclic. -/
 theorem noncyclic_minors {s n : ℕ} (hs : 3 ≤ s) (hn : s+4 ≤ n)
     (χ : (Fin (s+1) → Fin (n+1)) → SignType) (h : Chirotope χ) (hu : Uniform χ)
     (nc : ¬ Cyclic χ) : (completeCells χ : ℤ) ≤ cyclic (s+1) (n+1) - ((s:ℤ)-1) ∨
@@ -180,8 +183,9 @@ theorem noncyclic_minors {s n : ℕ} (hs : 3 ≤ s) (hn : s+4 ≤ n)
     fun k => (cyclic_iff hs (quotient_chirotope hξ uξ (by omega))
       (quotient_uniform uξ)).mp k (nc_congr (r := s) q n₂)⟩
 
-/-- One more element: the bound for the contraction and the strict bound for the
-deletion add up by Pascal's rule. -/
+/-- One more element, from `n ≥ 2s+1` to `n+1`, in rank `s+1 ≥ 4`. The bound in rank `s`
+and the bound with cyclic uniqueness in rank `s+1`, both for simple arrangements of
+`n` elements, add up by Pascal's rule to the strict bound for noncyclic ones. -/
 theorem simple_step {s n : ℕ} (hs : 3 ≤ s) (hn : 2*s+1 ≤ n)
     (one : ∀ ψ : (Fin s → Fin n) → SignType, Arrangement ψ → Uniform ψ →
       (completeCells ψ : ℤ) ≤ cyclic s n)
@@ -207,7 +211,10 @@ theorem simple_step {s n : ℕ} (hs : 3 ≤ s) (hn : 2*s+1 ≤ n)
   simp only [Nat.add_sub_cancel] at p
   omega
 
-/-- Restriction to at most `2d+1` hyperplanes, in rank `s+1 = d+1`. -/
+/-- Theorem B in rank `s+1 = d+1`, for `d ≥ 3`. The bound for simple arrangements in
+rank `d` at every size `m ≥ 2d+1` and the bound with cyclic uniqueness for simple
+arrangements in rank `d+1` at size `2d+1` give the conjecture in rank `d+1` at every
+size `n ≥ 2d+1`. -/
 theorem restriction {s : ℕ} (hs : 3 ≤ s)
     (one : ∀ m ≥ 2*s+1, ∀ ψ : (Fin s → Fin m) → SignType, Arrangement ψ → Uniform ψ →
       (completeCells ψ : ℤ) ≤ cyclic s m)
@@ -230,8 +237,8 @@ theorem restriction {s : ℕ} (hs : 3 ≤ s)
     · have := ih ψ h.toChirotope hu k
       exact ⟨this.le,fun e => absurd e this.ne⟩
 
-/-- The conjecture for all sizes is equivalent to its cases with at most
-`2d+1` hyperplanes, in rank `d+1`. -/
+/-- The conjecture for all `d ≥ 2` and `n ≥ d+1` is equivalent to its cases with
+`n ≤ 2d+1`. The rank is `d+1`. -/
 theorem restriction_iff :
     (∀ d n, 2 ≤ d → d+1 ≤ n → Conjecture (d+1) n) ↔
       ∀ d n, 2 ≤ d → d+1 ≤ n → n ≤ 2*d+1 → Conjecture (d+1) n := by

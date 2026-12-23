@@ -11,11 +11,12 @@ public import RoudneffConjectureDim.Projection
 
 /-! # The cyclic order and the sign patterns of a cyclic arrangement
 
-The inseparable pairs of a cyclic oriented matroid are the neighbours in its
-cyclic order. So the orders in which some reorientation is alternating are the
-rotations and reflections of one of them. Every sign pattern on `r` elements
-extends to a complete tope of the alternating oriented matroid, possibly after
-one reversal of the tope. -/
+In rank `r ≥ 2` and on at least `r+2` elements, the inseparable pairs of a cyclic
+oriented matroid are the neighbours in its cyclic order. So the orders in which some
+reorientation is alternating are the rotations and reflections of one of them. In
+rank `r ≥ 3` every pattern of nonzero signs on `r` distinct elements is the
+restriction of a complete tope of the alternating oriented matroid, or of a complete
+tope with one element reversed. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
@@ -158,7 +159,8 @@ end
 section
 variable {r n : ℕ}
 
-/-- In the alternating chirotope exactly the cyclic neighbours are inseparable. -/
+/-- In the alternating chirotope of rank `r ≥ 2` on at least `r+2` elements exactly the
+cyclic neighbours are inseparable. -/
 lemma positive_neighbours {χ : (Fin r → Fin (n+1)) → SignType} (hr : 2 ≤ r) (hn : r+2 ≤ n+1)
     (h : Chirotope χ) (pos : ∀ x, StrictMono x → χ x = 1) {e f : Fin (n+1)} (ne : e ≠ f) :
     Inseparable χ e f ↔ f = e+1 ∨ e = f+1 := by
@@ -381,8 +383,8 @@ lemma rotation_alternates {χ : (Fin r → Fin (n+1)) → SignType} (h : Chiroto
   have one : (1 : ZMod 2) + 1 = 0 := by decide
   split_ifs <;> first | omega | simp [one]
 
-/-- Reorientations that are alternating in the same order agree up to
-reversing all elements. -/
+/-- In rank `r ≥ 1` and on at least `r+1` elements, reorientations that are alternating
+in the same order agree up to reversing all elements. -/
 lemma alternates_unique {χ : (Fin r → Fin n) → SignType} (hr : 1 ≤ r) (hn : r+1 ≤ n)
     {σ : Equiv.Perm (Fin n)} {u v : Fin n → SignType} (h : Alternates χ σ u)
     (k : Alternates χ σ v) : v = u ∨ v = -u := by
@@ -475,8 +477,8 @@ section
 variable {r n : ℕ}
 
 /-- **Sign patterns.** In the alternating oriented matroid of rank `r ≥ 3` every
-sign pattern on `r` elements is the restriction of a complete tope, or of a
-complete tope with one element reversed. -/
+pattern of nonzero signs on `r` distinct elements is the restriction of a complete
+tope, or of a complete tope with one element reversed. -/
 theorem pattern_extends {r n : ℕ} {χ : (Fin r → Fin n) → SignType} (hr : 3 ≤ r)
     (h : Chirotope χ) (pos : ∀ x, StrictMono x → χ x = 1)
     (z : Fin r → Fin n) (hz : Function.Injective z) (p : Fin r → SignType) (hp : ∀ i, p i ≠ 0) :

@@ -26,8 +26,8 @@ lemma flat_eq (r n : ℕ) (hr : 3 ≤ r) (hn : r < n) :
   · rw [flattening_circuits _ _ _ hr hn hx,and_iff_right hx]
   simp [hx,flattened,mem_words]
 
-/-- At every threshold the uniform single flip and the flat circuit
-model both attain the sharp word count. -/
+/-- In rank `r ≥ 4` and from the threshold `b` on, the uniform single flip and the flat
+circuit model both have exactly `r-2` complete cells fewer than the cyclic count. -/
 theorem sharp_examples (r n b : ℕ) (hr : 4 ≤ r) (hb : Starts r b) (hn : b ≤ n) :
     UniformGP (range n) r (singleFlip r) ∧ Noncyclic (range n) r (singleFlip r) ∧
     (number r n (singleFlip r) : ℤ) = cyclic r n - ((r:ℤ)-2) ∧

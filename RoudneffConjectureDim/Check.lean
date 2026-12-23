@@ -9,24 +9,26 @@ public import RoudneffConjectureDim.Search
 
 /-! # Extension checks
 
-`conOk` searches all extensions of a table with a prescribed contraction by the
-last element, and `delOk` all extensions with a prescribed deletion. -/
+`conOk` searches the uniform extensions of a table with a prescribed contraction by
+the last element, and `delOk` the uniform extensions with a prescribed deletion. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
 open Finset
 
-/-- Every table on `h+2` elements of rank `q+1` whose contraction by the last
-element is `V`, and which vanishes on the bases in `z`, has fewer than `K` cells
-or is equivalent to a table in `R`. The contraction has at most `T` cells. -/
+/-- For `h+2 ≤ 10` a successful check shows that every uniform table on `h+2` elements
+of rank `q+1` whose contraction by the last element is `V`, and which vanishes on the
+bases in `z`, has fewer than `K` cells or is equivalent to a table in `R`. It also
+shows that the contraction has at most `T` cells. -/
 noncomputable def conOk (q h K T : ℕ) (R : List ℕ) (z V s : ℕ) : Bool :=
   force (count q (h+1) V) fun t => both (Nat.ble t T)
     (force (Nat.lor (Nat.shiftLeft (sized q (h+1) (Nat.pow 2 (h+1))) (Nat.pow 2 (h+1))) z) fun k =>
       force (Nat.shiftLeft V (Nat.pow 2 (h+1))) fun v =>
         run (q+1) (h+2) K t R 6000 s k v (full (h+1)) Stack.nil)
 
-/-- The same for tables whose deletion of the last element is `V`, when the
-contraction has at most `t` cells. -/
+/-- For `h+2 ≤ 10` a successful check shows that every uniform table on `h+2` elements
+of rank `r ≥ 1` whose deletion of the last element is `V`, which vanishes on the bases
+in `z` and whose contraction has at most `t` cells, has fewer than `K` cells. -/
 noncomputable def delOk (r h K t z V s : ℕ) : Bool :=
   force (Nat.lor (sized r (h+1) (Nat.pow 2 (h+1))) z) fun k =>
     both (sel (Nat.beq (Nat.land V z) 0) true false)

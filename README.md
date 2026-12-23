@@ -30,7 +30,7 @@ An arrangement is given by its oriented matroid, as explained in `BARRIERS.md`.
 | `RoudneffConjectureDim/Five.lean` | Induction for ranks up to six |
 | `RoudneffConjectureDim/Recursion.lean` | Deletion and contraction of one element |
 | `RoudneffConjectureDim/Order.lean` | The cyclic order of a cyclic arrangement and its sign patterns |
-| `RoudneffConjectureDim/Gluing.lean` | Cyclic deletions or contractions give a cyclic oriented matroid |
+| `RoudneffConjectureDim/Gluing.lean` | Gluing of cyclic deletions and of cyclic contractions |
 | `RoudneffConjectureDim/Restrict.lean` | Restriction to n ≤ 2d+1 |
 | `RoudneffConjectureDim/Dichotomy.lean` | The structure theorem for noncyclic tables |
 | `RoudneffConjectureDim/Perturb.lean` | Uniform perturbation of a chirotope |

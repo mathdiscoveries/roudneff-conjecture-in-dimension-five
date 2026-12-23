@@ -12,8 +12,9 @@ public import RoudneffConjectureDim.Uniform
 /-! # Noncyclic tables of corank three
 
 The checked searches classify the noncyclic uniform tables of ranks three, four
-and five on six, seven and eight elements, and bound the complete cells in
-ranks five and six on eight, nine and ten elements. -/
+and five on six, seven and eight elements. They bound the complete cells of the
+noncyclic uniform tables of rank five on eight elements and of rank six on nine
+elements, and of one family of rank six on ten elements. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
@@ -78,7 +79,8 @@ lemma pow_bit {k m : ℕ} (h : (Nat.pow 2 k).testBit m = true) : m = k := by
   rw [testBit_pow,decide_eq_true_eq] at h
   exact h.symm
 
-/-- Noncyclic tables of rank three on six elements. -/
+/-- Every noncyclic uniform table of rank three on six elements is equivalent to one
+listed in `three`. -/
 theorem class_three (gp : UniformGP (range 6) 3 χ) (nc : Noncyclic (range 6) 3 χ) :
     ∃ V ∈ three, Sim (range 6) (range 6) 3 χ (tab V) := by
   have g := (last_gp 2 5 χ gp).2
@@ -95,7 +97,8 @@ theorem class_three (gp : UniformGP (range 6) 3 χ) (nc : Noncyclic (range 6) 3 
   have goal := con_step (by decide) (by decide) run_three gp con (by simp)
   exact (goal.listed (by decide) nc).resolve_left (by omega)
 
-/-- Noncyclic tables of rank four on seven elements. -/
+/-- Every noncyclic uniform table of rank four on seven elements is equivalent to one
+listed in `four`. -/
 theorem class_four (gp : UniformGP (range 7) 4 χ) (nc : Noncyclic (range 7) 4 χ) :
     ∃ V ∈ four, Sim (range 7) (range 7) 4 χ (tab V) := by
   obtain ⟨η,sim,con⟩ := con_last (r := 4) le_rfl nc
@@ -105,7 +108,8 @@ theorem class_four (gp : UniformGP (range 7) 4 χ) (nc : Noncyclic (range 7) 4 �
     rw [pow_bit h]; decide
   exact ((goal.pull sim).listed (by decide) nc).resolve_left (by omega)
 
-/-- Noncyclic tables of rank five on eight elements. -/
+/-- Every noncyclic uniform table of rank five on eight elements is equivalent to one
+listed in `five`. -/
 theorem class_five (gp : UniformGP (range 8) 5 χ) (nc : Noncyclic (range 8) 5 χ) :
     ∃ V ∈ five, Sim (range 8) (range 8) 5 χ (tab V) := by
   obtain ⟨η,sim,con⟩ := con_last (r := 5) (by decide) nc
@@ -115,8 +119,8 @@ theorem class_five (gp : UniformGP (range 8) 5 χ) (nc : Noncyclic (range 8) 5 �
     rw [pow_bit h]; decide
   exact ((goal.pull sim).listed (by decide) nc).resolve_left (by omega)
 
-/-- Noncyclic tables of rank six on nine elements have fewer than 98 complete
-cells or are listed in `six`. -/
+/-- Noncyclic uniform tables of rank six on nine elements have fewer than 98 complete
+cells or are equivalent to a table listed in `six`. -/
 theorem class_six (gp : UniformGP (range 9) 6 χ) (nc : Noncyclic (range 9) 6 χ) :
     number 6 9 χ < 98 ∨ ∃ V ∈ six, Sim (range 9) (range 9) 6 χ (tab V) := by
   obtain ⟨η,sim,con⟩ := con_last (r := 6) (by decide) nc
@@ -142,7 +146,9 @@ theorem six_nine (gp : UniformGP (range 9) 6 χ) (nc : Noncyclic (range 9) 6 χ)
   · exact h.le
   · exact (s.count_le (by decide) (by decide)).trans (count_six V hV)
 
-/-- Tables of rank six on ten elements whose last deletion is listed in `six`. -/
+/-- A uniform table of rank six on ten elements has fewer than 132 complete cells if its
+last deletion is equivalent to one listed in `six` and its last contraction has at
+most 34. -/
 theorem six_ten_last (gp : UniformGP (range 10) 6 χ)
     (con : number 5 9 (contractLast 9 χ) ≤ 34)
     (del : ∃ V ∈ six, Sim (range 9) (range 9) 6 χ (tab V)) : number 6 10 χ < 132 := by

@@ -67,7 +67,7 @@ theorem cellBound_large (d n : ℕ) (hd : 1 ≤ d) (hn : 2*d+1 ≤ n) :
   rw [cellBound,Nat.choose_eq_zero_of_lt (by omega),Nat.choose_eq_zero_of_lt (by omega)]
   simp
 
-/-- The conjectured bound in dimension five, with its equality case. -/
+/-- The conjectured bound in dimension five for `n ≥ 11`, with its equality case. -/
 theorem dimension_five (n : ℕ) (hn : 11 ≤ n) (χ : (Fin 6 → Fin n) → SignType)
     (h : Arrangement χ) :
     completeCells χ ≤ 1 + (n-1) + (n-1).choose 2 + (n-1).choose 3 ∧
@@ -166,9 +166,11 @@ theorem cyclic_unique (d n : ℕ) (χ ψ : (Fin (d+1) → Fin n) → SignType)
     rw [(table_eq_iff uξ _).mp e x hx,← (table_eq_iff u' (table ψ)).mp (fun _ _ _ => rfl) x hx]
   exact this ▸ iso
 
-/-- A strict drop for nonuniform oriented matroids, which may have loops and
-parallel elements: if simple arrangements satisfy the bound with equality only for
-the cyclic one, every nonuniform oriented matroid of that size stays below it. -/
+/-- A strict drop for nonuniform oriented matroids, which may have loops and parallel
+elements. Let `d ≥ 2` and `n ≥ d+1`. If simple arrangements of `n` pseudohyperplanes
+in dimension `d` satisfy the bound with equality only for the cyclic one, every
+nonuniform oriented matroid of rank `d+1` on `n` elements has fewer than `C_d(n)`
+complete cells. -/
 theorem nonsimple_lt (d n : ℕ) (hd : 2 ≤ d) (hn : d+1 ≤ n)
     (simple : ∀ ψ : (Fin (d+1) → Fin n) → SignType, Arrangement ψ → Uniform ψ →
       completeCells ψ ≤ cellBound d n ∧ (completeCells ψ = cellBound d n → Cyclic ψ))
@@ -265,7 +267,8 @@ lemma four_bound (n : ℕ) (hn : 7 ≤ n) (c : ℕ) (e : cyclic 4 n = c+2) (g : 
   have := deficit (by decide) (by decide) hn gp nc
   omega
 
-/-- Bounds for noncyclic simple arrangements in dimensions three to five. -/
+/-- Bounds for noncyclic simple arrangements of 7 to 9 pseudohyperplanes in dimension
+three, of 8 to 10 in dimension four and of 9 to 11 in dimension five. -/
 theorem finite_bounds :
     NoncyclicBound 3 7 5 ∧ NoncyclicBound 3 8 6 ∧ NoncyclicBound 3 9 7 ∧
     NoncyclicBound 4 8 28 ∧ NoncyclicBound 4 9 34 ∧ NoncyclicBound 4 10 43 ∧

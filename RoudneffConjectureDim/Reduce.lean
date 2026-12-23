@@ -222,7 +222,7 @@ lemma rank_two {n q : ℕ} {ψ : Finset ℕ → ZMod 2} (hq : q ≤ 2)
   · exact main i j h
   rw [pair_comm]; exact main j i h
 
-/-- Uniform tables of corank at most two are cyclic. -/
+/-- Uniform tables of rank at least three and corank at most two are cyclic. -/
 theorem corank_two {r n : ℕ} {χ : Finset ℕ → ZMod 2} (hr : 3 ≤ r) (h₁ : r ≤ n)
     (h₂ : n ≤ r+2) (gp : UniformGP (range n) r χ) : ¬ Noncyclic (range n) r χ := by
   intro nc

@@ -121,10 +121,10 @@ lemma uncross {a b d : ℕ} {L : ℕ → ℕ → Bool} {u : ℕ → ZMod 2} {c :
   have h : insert j (insert l S) = D := by ext; simp [S]; grind
   rw [h,nz,good i k hi hk si sk nik (Or.inl a1)]; decide
 
-/-- For two non-alternating sign tables of complementary ranks, a
-uniform primal table either has one interval error or has a label
-at which neither deletion has all the normalized charts. For the
-dual table that deletion is dual to a contraction. -/
+/-- For two non-alternating sign tables of complementary ranks, both at
+least four, a uniform primal table either has one interval error or
+has a label at which neither deletion has all the normalized charts.
+For the dual table that deletion is dual to a contraction. -/
 theorem dichotomy (E : Finset ℕ) (r : ℕ) (χ ψ : Finset ℕ → ZMod 2)
     (hr : 4 ≤ r) (hn : r+4 ≤ E.card) :
     (UniformGP E r χ ∧ Noncyclic E r χ ∧ Noncyclic E (E.card-r) ψ) →
