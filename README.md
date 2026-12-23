@@ -8,7 +8,7 @@ A cell of an arrangement of n pseudohyperplanes in projective d-space is complet
 
 - **Theorem A** (`theorem_A`). For 2 ≤ d ≤ 5 and n ≥ d+1, every arrangement of n pseudohyperplanes in projective d-space, simple or not, has at most C_d(n) complete cells. Equality holds only for the cyclic arrangement.
 - **Dimension five** (`dimension_five`). For n ≥ 11 the bound is 1 + (n−1) + C(n−1,2) + C(n−1,3).
-- **Theorem B** (`theorem_B`, `small_cases_suffice`). For every d ≥ 3 the bound and its equality case for all n ≥ 2d+1 follow from the bound in dimension d−1 and the case n = 2d+1. The conjecture for all n is therefore equivalent to its cases with n ≤ 2d+1.
+- **Theorem B** (`theorem_B`, `small_cases_suffice`). Fix d ≥ 3. Assume the bound for simple arrangements in dimension d−1 at every size m ≥ 2d+1. Assume also the bound with cyclic uniqueness for simple arrangements in dimension d at size 2d+1. Then the bound with cyclic uniqueness holds for every arrangement in dimension d at every size n ≥ 2d+1. Across all d ≥ 2, the full assertion for n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1.
 
 The reduction does not establish the all-size result above dimension five. AI systems generated and checked the proofs.
 
@@ -39,6 +39,8 @@ An arrangement is given by its oriented matroid, as explained in `BARRIERS.md`.
 | `RoudneffConjectureDim/Sanity.lean` | Tests of the definitions and examples for the hypotheses |
 
 ## Prior Work
+
+Roudneff already reduced the upper bound for n ≥ 2d+1 in each fixed dimension d ≥ 2 to simple arrangements of size 2d+1 (Hernández-Ortiz et al., [Proposition 3.1](https://arxiv.org/pdf/2303.14212#page=4)). That reduction leaves the equality case open. Theorem B propagates cyclic uniqueness under the two hypotheses above. Induction on dimension then gives the equivalence for the full range of sizes in Conjecture 4.4.
 
 Folkman and Lawrence (1978), *Oriented matroids*, doi:10.1016/0095-8956(78)90039-4, supply the topological interpretation. Ramírez Alfonsín (1999) treated dimension three. Forge and Ramírez Alfonsín (2001) obtained the cyclic count. Montejano and Ramírez-Alfonsín (2015) proved the bound for acyclic Lawrence oriented matroids. Hernández-Ortiz, Knauer, Montejano and Scheucher (2025) proved the dimension-four upper bound. Hernández-Ortiz, Knauer and Montejano (2024) gave the deletion and contraction inequality and strictness in the uniform noncyclic rank-six case on nine elements. Here equality is treated at every size through dimension five.
 

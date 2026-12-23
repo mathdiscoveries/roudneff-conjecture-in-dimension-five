@@ -30,5 +30,6 @@ not part of the proof.
 
 ## What is not claimed
 
-The conjecture is not proved for d ≥ 6. For general d the result is the
-reduction to n ≤ 2d+1.
+The conjecture is not proved for d ≥ 6. The bound with cyclic uniqueness for
+every d ≥ 2 and n ≥ d+1 is equivalent to the same assertion for every
+d ≥ 2 and d+1 ≤ n ≤ 2d+1.

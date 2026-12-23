@@ -391,6 +391,19 @@ computer search.
 
 The source proves the bound for d = 4 by examining all 9,276,595 reorientation
 classes of type (4,9), and verifies uniqueness for d = 2, n ≤ 10; d = 3, n ≤ 7;
-d = 4, n ≤ 9. Theorem A adds the bound for d = 5 and uniqueness for all n when
-d ≤ 5. Theorem B answers the question, left open there, whether Conjecture 4.4
-can be restricted to n ≤ 2d+1. The case d ≥ 6 remains open.
+d = 4, n ≤ 9. Theorem A adds the bound for d = 5 and uniqueness for
+2 ≤ d ≤ 5 at every n ≥ d+1.
+
+The cutoff 2d+1 already occurs in Roudneff’s reduction for the upper bound
+(Conjecture 1.1 and Proposition 3.1 of Hernández-Ortiz, Knauer, Montejano
+and Scheucher, arXiv:2303.14212). For fixed d ≥ 2, checking the bound for
+simple arrangements at size 2d+1 suffices for the bound at every n ≥ 2d+1.
+This leaves open which arrangements attain it.
+
+Theorem B carries the equality case through the induction in Section 6.
+For d ≥ 3 it uses the bound for simple arrangements in dimension d−1 at
+every m ≥ 2d+1 and the bound with cyclic uniqueness for simple arrangements
+in dimension d at size 2d+1. It gives both conclusions for all arrangements
+in dimension d at every n ≥ 2d+1. Thus Conjecture 4.4 for every d ≥ 2 and
+n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1 in every such
+dimension. The general conjecture remains open for d ≥ 6.

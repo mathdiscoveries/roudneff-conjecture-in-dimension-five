@@ -1,7 +1,7 @@
 version: v0.4
 project:
   name: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
-  description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. The dimension-four bound and the deletion and contraction inequality were known. The proof propagates uniqueness and checks the remaining finite extensions in the Lean kernel. In higher dimensions it gives a reduction to sizes at most 2d+1 across all dimensions. Lean proves 23 of 23 compared theorems in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
+  description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. Roudneff reduced the upper bound for n ≥ 2d+1 to simple arrangements of size 2d+1. The dimension-four bound and the deletion and contraction inequality were known. Here the Lean kernel checks the finite searches. The bound with cyclic uniqueness for all d ≥ 2 and n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1 in every such dimension. Lean proves 23 of 23 compared theorems in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
   authors:
   - Tyler B. Hughes
   license: Apache-2.0
@@ -63,7 +63,7 @@ sources:
   location: "Discrete Mathematics 98 (1991), 185-191, doi:10.1016/0012-365X(91)90375-C"
   relationship: background
   author_endorsement: not-contacted
-  note: "Poses the original conjecture on the maximum number of complete cells. It is not a hypothesis of the Lean theorems."
+  note: "Roudneff proposed the upper bound for n ≥ 2d+1 and reduced it to simple arrangements of size 2d+1 for fixed d ≥ 2, as reported in Proposition 3.1 of arXiv:2303.14212. The Lean proof treats equality as well and takes no result from this paper as a hypothesis."
 - title: "Sign variation, the Grassmannian, and total positivity"
   authors:
   - Steven N. Karp
@@ -85,7 +85,7 @@ sources:
   note: "Proves the conjectured bound for Lawrence oriented matroids. It is not a hypothesis of the Lean theorems."
 - title: "Cyclic arrangements and Roudneff's conjecture in the space"
   authors:
-  - J. L. Ramírez Alfonsín
+  - J. L. Ramı́rez Alfonsı́n
   id: "https://doi.org/10.1016/S0020-0190(99)00115-5"
   type: paper
   location: "Information Processing Letters 71 (1999), 179-182, doi:10.1016/S0020-0190(99)00115-5"
@@ -151,7 +151,7 @@ alignment:
   - name: theorem_B
     informal: "(Theorem B) For d at least 3, the bound for simple arrangements in dimension d-1 from 2d+1 elements on and the bound with uniqueness for simple arrangements of 2d+1 elements in dimension d imply the bound with uniqueness for all arrangements of n at least 2d+1 elements in dimension d."
   - name: small_cases_suffice
-    informal: "The conjecture for all d at least 2 and n at least d+1 is equivalent to its cases with n at most 2d+1."
+    informal: "The bound with cyclic uniqueness for every d ≥ 2 and n ≥ d+1 is equivalent to the same assertion for every d ≥ 2 and d+1 ≤ n ≤ 2d+1."
   - name: cyclic_count
     informal: "For d at least 2 and n at least d+1 every cyclic arrangement is simple and has exactly C_d(n) complete cells."
   - name: cyclic_exists
@@ -161,13 +161,13 @@ alignment:
   - name: cellBound_large
     informal: "For n at least 2d+1 and d at least 1 the number C_d(n) is the sum of C(n-1,i) for i from 0 to d-2."
   - name: cellBound_pascal
-    informal: "For d at least 3 the numbers C_d(n) satisfy the recursion C_d(n-1) + C_{d-1}(n-1) = C_d(n) up to two explicit binomial coefficients."
+    informal: "For d ≥ 3 and n = d+2+k with k ≥ 0, C_d(n−1) + C_{d−1}(n−1) equals C_d(n) + C(d−1,k) + C(d−2,k−1), with the last term zero for k = 0."
   - name: minors_chirotope
     informal: "The deletion and the contraction of an oriented matroid at any element, including loops and coloops, are oriented matroids, and they are uniform if it is."
   - name: recursion
     informal: "(Lemma 1) For a uniform oriented matroid M of any rank on at least two elements and any element h, let two(h) be the number of complete cells of the deletion for which both extensions to h are complete. The number of complete cells of M is at most that of the deletion plus two(h), and two(h) is at most the number of complete cells of the contraction."
   - name: cyclic_order
-    informal: "(Lemma 4) In a cyclic oriented matroid of rank r at least 2 on at least r+2 elements the inseparable pairs are the neighbours in its cyclic order. The orders in which some reorientation is alternating are the rotations and reflections of one of them, and the reorientation is unique up to reversing all elements."
+    informal: "(Lemma 4) In a cyclic oriented matroid of rank r at least 2 on at least r+2 elements two distinct elements are inseparable exactly when they are neighbours in its cyclic order. The orders in which some reorientation is alternating are the rotations and reflections of one of them, and the reorientation is unique up to reversing all elements."
   - name: glue_deletions
     informal: "(Lemma 5) A uniform oriented matroid of rank r on at least r+4 elements is cyclic if all its deletions are cyclic."
   - name: glue_contractions
@@ -179,7 +179,7 @@ alignment:
   - name: plane_cyclic
     informal: "A simple arrangement of pseudolines with a complete cell is cyclic."
   - name: pattern_extends
-    informal: "(Lemma 8) In the alternating oriented matroid of rank r at least 3, every sign pattern on r elements is the restriction of a complete tope, or of a complete tope with one element reversed."
+    informal: "(Lemma 8) In the alternating oriented matroid of rank r at least 3, every pattern of nonzero signs on r distinct elements is the restriction of a complete tope, or of a complete tope with one element reversed."
   - name: nonsimple_lt
     informal: "For d at least 2 and n at least d+1, if simple arrangements satisfy the bound with uniqueness, then every nonuniform oriented matroid of rank d+1 on n elements, with loops and parallel elements allowed, has fewer than C_d(n) complete cells."
   - name: finite_bounds
