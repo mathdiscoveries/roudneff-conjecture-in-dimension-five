@@ -8,6 +8,7 @@ authors:
     orcid: "https://orcid.org/0000-0001-6221-9014"
 license: Apache-2.0
 url: "https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
+repository-code: "https://github.com/mathdiscoveries/roudneff-conjecture-in-dimension-five"
 keywords:
   - lean4
   - mathlib
