@@ -14,9 +14,11 @@ A uniform chirotope is determined by its values on increasing r-tuples. The
 proof stores them as a function on finite sets of labels with values in ZMod 2
 (`table`), which satisfies the three-term Grassmann–Plücker condition
 (`UniformGP`, theorem `table_gp`). For r ≥ 3, `Noncyclic` tables correspond to noncyclic
-chirotopes (`cyclic_iff`), and the counts agree (`cells_uniform`). Deletion of
-the last label leaves the table unchanged on the smaller sets. Contraction is
-`contractLast`.
+chirotopes (`cyclic_iff`), and the counts agree (`cells_uniform`). Let the
+chirotope have rank r ≥ 1 on n labels. The table of the contraction of the last
+label is `contractLast`. If n > r, deletion of the last label leaves the table
+unchanged on the r-sets without that label. If n = r, the last label is a coloop,
+and the deletion has rank r−1 and the same table as the contraction.
 
 ## 2. Recursion
 
@@ -36,7 +38,8 @@ topes of M\h come in opposite pairs (`even_complete`).
 
 The induction works on sign tables and uses `last_bound`, which is
 κ(M) ≤ κ(M\h) + κ(M/h) for the last label h. `cells_recursion` transfers it to
-chirotopes. Lemma 2 is `cellBound_pascal`.
+uniform chirotopes of rank r ≥ 4 on more than r labels. Lemma 2 is
+`cellBound_pascal`.
 
 ## 3. Structure of noncyclic tables (Lemmas 4 to 6)
 
@@ -106,8 +109,8 @@ of the preceding rank's representatives. The rank-six search on ten
 labels instead extends the deletions specified in the last row below.
 A certificate directs the search over extensions of each fixed minor.
 All tables below satisfy the uniform three-term condition (`UniformGP`).
-For 2 to 10 labels, `run_sound` applies to a table meeting the contraction
-cap and covered by the current search state or a branch on its stack.
+For 2 to 10 labels, `run_sound` applies to a table of positive rank meeting the
+contraction cap and covered by the current search state or a branch on its stack.
 A successful run puts its count below the cutoff or identifies it up to
 similarity with a listed table. The kernel checks the supplied certificates.
 
@@ -142,18 +145,18 @@ cases are r = 6 with n = 9, 10, 11, 12.
 * n = 12: κ ≤ max(232 − 4, 174 + 53) = 228 < 232.
 
 `conjecture_six` combines this with Sections 4 and 5. The compared theorem
-`finite_bounds` collects the values for T(d,n). For (5,11) it gives 174, where
-`proof.md` has 175.
+`finite_bounds` collects upper bounds for T(d,n). For (5,11) it gives
+T(5,11) ≤ 174, which improves the bound 175 in `proof.md`.
 
 ## 8. Theorem B
 
 Assume the two hypotheses of Theorem B for d ≥ 3. Let M be uniform
 and noncyclic of rank r = d+1 on n+1 ≥ 2d+2 elements. By
 Section 3 either d−1 ≥ 1 cells are missing, or M\h and M/h are noncyclic. In
-the second case κ(M\h) < C_d(n) by induction and κ(M/h) ≤ C_{d−1}(n) by
-assumption 1. Since `cellBound_pascal` gives C_d(n) + C_{d−1}(n) = C_d(n+1),
-the sum of the minor counts is strictly below C_d(n+1). Thus
-κ(M) < C_d(n+1). `restriction` is this induction, together with Section 5 for
+the second case κ(M\h) < C_r(n) by induction and κ(M/h) ≤ C_{r−1}(n) by
+assumption 1. Since `pascal` gives C_r(n) + C_{r−1}(n) = C_r(n+1),
+the sum of the minor counts is strictly below C_r(n+1). Thus
+κ(M) < C_r(n+1). `restriction` is this induction, together with Section 5 for
 nonsimple arrangements. `restriction_iff` gives the equivalence in
 `small_cases_suffice`.
 

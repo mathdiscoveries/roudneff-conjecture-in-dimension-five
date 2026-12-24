@@ -16,10 +16,11 @@ the last element, and `delOk` the uniform extensions with a prescribed deletion.
 namespace RoudneffConjectureDim
 open Finset
 
-/-- For `h+2 ≤ 10` a successful check shows that every uniform table on `h+2` elements
-of rank `q+1` whose contraction by the last element is `V`, and which vanishes on the
-bases in `z`, has fewer than `K` cells or is equivalent to a table in `R`. It also
-shows that the contraction has at most `T` cells. -/
+/-- Let `h+2 ≤ 10`, and let every digit marked in `z` be below `2^(h+1)`, so that it
+stands for a set without the last element. A successful check shows that every uniform
+table on `h+2` elements of rank `q+1` whose contraction by the last element is `V`, and
+which vanishes on the sets in `z`, has fewer than `K` cells or is equivalent to a table
+in `R`. It also shows that the contraction has at most `T` cells. -/
 noncomputable def conOk (q h K T : ℕ) (R : List ℕ) (z V s : ℕ) : Bool :=
   force (count q (h+1) V) fun t => both (Nat.ble t T)
     (force (Nat.lor (Nat.shiftLeft (sized q (h+1) (Nat.pow 2 (h+1))) (Nat.pow 2 (h+1))) z) fun k =>

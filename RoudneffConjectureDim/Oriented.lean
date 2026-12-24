@@ -23,9 +23,9 @@ structure Chirotope {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop whe
     (∀ i, 0 ≤ χ (Function.update x p (y i)) * χ (Function.update y i (x p))) →
       0 ≤ χ x * χ y
 
-/-- An arrangement of `n` pseudohyperplanes in projective `(r-1)`-space: an
-oriented matroid in which any two elements lie in a common basis, so there
-are no loops and no parallel or antiparallel pairs. -/
+/-- An arrangement of `n` pseudohyperplanes in projective `(r-1)`-space, for
+`r ≥ 1`: an oriented matroid in which any two distinct elements lie in a common
+basis, so there are no loops and no parallel or antiparallel pairs. -/
 structure Arrangement {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop
     extends Chirotope χ where
   pairs : ∀ i j, i ≠ j → ∃ x, χ x ≠ 0 ∧ i ∈ Set.range x ∧ j ∈ Set.range x
@@ -50,7 +50,8 @@ def Tope {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignTy
 def Complete {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignType) : Prop :=
   Tope χ T ∧ ∀ e, Tope χ (Function.update T e (-T e))
 
-/-- Complete projective cells: complete topes counted up to antipody. -/
+/-- Complete projective cells: half the number of complete topes, rounded down.
+For `n ≥ 1` this counts the complete topes up to antipody. -/
 noncomputable def completeCells {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : ℕ :=
   Nat.card {T // Complete χ T} / 2
 
@@ -63,12 +64,14 @@ def act {r n : ℕ} (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) (c : Sign
 def Isomorphic {r n : ℕ} (χ η : (Fin r → Fin n) → SignType) : Prop :=
   ∃ σ u c, (∀ e, u e ≠ 0) ∧ c ≠ 0 ∧ η = act σ u c χ
 
-/-- Some labelling and reorientation makes every increasing basis positive. -/
+/-- After some relabelling, reorientation and choice of global sign, `χ` takes the
+value `+1` on every strictly increasing `r`-tuple of labels. -/
 def Cyclic {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop :=
   ∃ η, Isomorphic χ η ∧ ∀ x, StrictMono x → η x = 1
 
-/-- Some labelling and reorientation makes the first `r` elements the only
-negative increasing basis. -/
+/-- After some relabelling, reorientation and choice of global sign, `χ` takes the
+value `-1` on the initial `r`-tuple and `+1` on every other strictly increasing
+`r`-tuple of labels. -/
 def OneNegative {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop :=
   ∃ η, Isomorphic χ η ∧ ∀ x, StrictMono x →
     η x = if ∀ i, (x i : ℕ) = i then -1 else 1

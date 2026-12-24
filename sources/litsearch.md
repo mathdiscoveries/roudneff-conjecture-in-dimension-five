@@ -1,8 +1,10 @@
 # Search log
 
+> This package omits the external script described here.
+
 Claim: Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement
 Pod: arxiv-2303-14212-roudneff-s-conjecture-in-dimens-prove; role: novelty.
-Written with reported external computations (not included in this standalone package) (the literature-search skill).
+Written with the external script (the literature-search skill).
 
 ## Budget
 

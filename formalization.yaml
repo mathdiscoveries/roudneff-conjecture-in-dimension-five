@@ -1,7 +1,7 @@
 version: v0.4
 project:
   name: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
-  description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. Roudneff reduced the upper bound for n ≥ 2d+1 to simple arrangements of size 2d+1. The dimension-four bound and the deletion and contraction inequality were known. Here the Lean kernel checks the finite searches. The bound with cyclic uniqueness for all d ≥ 2 and n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1 in every such dimension. Lean proves 23 of 23 compared theorems in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
+  description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. Roudneff reduced the upper bound for n ≥ 2d+1 to simple arrangements of size 2d+1. The dimension-four bound and the deletion and contraction inequality were known. Here the Lean kernel checks the finite searches. The bound with cyclic uniqueness for all d ≥ 2 and n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1 in every such dimension. Lean proves 23 of 23 compared statements (5 main and 18 supporting) in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
   authors:
   - Tyler B. Hughes
   license: Apache-2.0
@@ -47,7 +47,7 @@ sources:
   note: "Theorem 4.1(c) gives a strict bound in rank six on nine elements. The bound used here is proved in Lean."
 - title: "New results on k-Roudneff's conjecture"
   authors:
-  - Rangel Hernández
+  - Rangel Hernández-Ortiz
   - Luis Pedro Montejano
   id: "https://arxiv.org/abs/2509.20255"
   type: paper

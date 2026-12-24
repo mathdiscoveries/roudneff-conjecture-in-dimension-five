@@ -15,7 +15,8 @@ public import Mathlib.Data.Fin.Tuple.Sort
 namespace RoudneffConjectureDim
 open Finset
 
-/-- The chirotope of `n` real normal vectors. -/
+/-- The determinant signs of `n` real normal vectors. They form a chirotope when the
+vectors span the space. -/
 noncomputable def signs {r n : ℕ} (v : Fin n → Fin r → ℝ) (x : Fin r → Fin n) : SignType :=
   SignType.sign (Matrix.det (Matrix.of fun i => v (x i)))
 
@@ -91,7 +92,7 @@ lemma cof_point {r n : ℕ} (v : Fin n → Fin r → ℝ) (f : Fin (r+1) → Fin
   ext i
   simp [Matrix.mulVec,dotProduct,Fin.sum_univ_succ]
 
-/-- The signs of `T` as real numbers. -/
+/-- The real number `1` where `T` is positive, and `-1` where it is negative or zero. -/
 noncomputable def unitOf {n : ℕ} (T : Fin n → SignType) (e : Fin n) : ℝ :=
   if T e = 1 then 1 else -1
 

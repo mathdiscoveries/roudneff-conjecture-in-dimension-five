@@ -62,7 +62,8 @@ lemma vals_skip (e : Fin (n+1)) (x : Fin r → Fin n) :
   simp only [vals,image_image]
   exact image_congr fun i _ => skip_val e (x i)
 
-/-- The table of a deletion of a uniform chirotope. -/
+/-- The table of the restriction of `χ` to the elements other than `e`, at the same
+rank `r`. This restriction is the deletion of `e` when `e` is not a coloop. -/
 lemma restrict_sim (χ : (Fin r → Fin (n+1)) → SignType) (e : Fin (n+1)) :
     Sim ((range (n+1)).erase (e:ℕ)) (range n) r (table χ) (table (minor χ e r)) := by
   refine ⟨skip e,fun _ => 0,0,skip_bij e,fun B hB sz => ?_⟩

@@ -14,7 +14,7 @@ The reduction does not establish the all-size result above dimension five. AI sy
 
 ## What is checked
 
-- **Compared statements:** 23 of 23 compared theorems are proved (`0 sorry` outside `Challenge.lean`, `0 native_decide`, axioms `propext`, `Classical.choice` and `Quot.sound` only).
+- **Compared statements:** 23 of 23 compared statements (5 main and 18 supporting) are proved (`0 sorry` outside `Challenge.lean`, `0 native_decide`, axioms `propext`, `Classical.choice` and `Quot.sound` only).
 - **External inputs:** none. The count of complete cells of the cyclic arrangement, the uniform perturbation of an oriented matroid and the finite searches are all proved in Lean.
 - **Verification:** the Lean kernel (`lake build`), the axiom list in `RoudneffConjectureDim/Verify.lean`, and the Palomar Comparator files (`Challenge.lean`, `Solution.lean`, `comparator.json`). No human mathematician has yet refereed the proof.
 - **Companion archive:** https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five
@@ -46,7 +46,7 @@ Folkman and Lawrence (1978), *Oriented matroids*, doi:10.1016/0095-8956(78)90039
 
 - Rangel Hernández-Ortiz, Kolja Knauer, Luis Pedro Montejano, and Manfred Scheucher, *Roudneff's Conjecture in Dimension 4*, arXiv:2303.14212 (Experimental Mathematics 34, 67–71, doi:10.1080/10586458.2024.2334379).
 - Rangel Hernández-Ortiz, Kolja Knauer, and Luis Pedro Montejano, *On k-neighborly reorientations of oriented matroids*, arXiv:2306.00414.
-- Rangel Hernández and Luis Pedro Montejano, *New results on k-Roudneff's conjecture*, arXiv:2509.20255.
+- Rangel Hernández-Ortiz and Luis Pedro Montejano, *New results on k-Roudneff's conjecture*, arXiv:2509.20255.
 - Jean-Pierre Roudneff, *Cells with many facets in arrangements of hyperplanes*, Discrete Mathematics 98 (1991), 185–191, doi:10.1016/0012-365X(91)90375-C.
 - Steven N. Karp, *Sign variation, the Grassmannian, and total positivity*, arXiv:1503.05622 (doi:10.1016/j.jcta.2016.08.003).
 - Luis Pedro Montejano and Jorge Luis Ramírez-Alfonsín, *Roudneff's Conjecture for Lawrence Oriented Matroids*, doi:10.37236/4811.

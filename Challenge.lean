@@ -33,9 +33,9 @@ structure Chirotope {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop whe
     (∀ i, 0 ≤ χ (Function.update x p (y i)) * χ (Function.update y i (x p))) →
       0 ≤ χ x * χ y
 
-/-- An arrangement of `n` pseudohyperplanes in projective `(r-1)`-space: an
-oriented matroid in which any two elements lie in a common basis, so there
-are no loops and no parallel or antiparallel pairs. -/
+/-- An arrangement of `n` pseudohyperplanes in projective `(r-1)`-space, for
+`r ≥ 1`: an oriented matroid in which any two distinct elements lie in a common
+basis, so there are no loops and no parallel or antiparallel pairs. -/
 structure Arrangement {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop
     extends Chirotope χ where
   pairs : ∀ i j, i ≠ j → ∃ x, χ x ≠ 0 ∧ i ∈ Set.range x ∧ j ∈ Set.range x
@@ -60,7 +60,8 @@ def Tope {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignTy
 def Complete {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (T : Fin n → SignType) : Prop :=
   Tope χ T ∧ ∀ e, Tope χ (Function.update T e (-T e))
 
-/-- Complete projective cells: complete topes counted up to antipody. -/
+/-- Complete projective cells: half the number of complete topes, rounded down.
+For `n ≥ 1` this counts the complete topes up to antipody. -/
 noncomputable def completeCells {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : ℕ :=
   Nat.card {T // Complete χ T} / 2
 
@@ -73,11 +74,13 @@ def act {r n : ℕ} (σ : Equiv.Perm (Fin n)) (u : Fin n → SignType) (c : Sign
 def Isomorphic {r n : ℕ} (χ η : (Fin r → Fin n) → SignType) : Prop :=
   ∃ σ u c, (∀ e, u e ≠ 0) ∧ c ≠ 0 ∧ η = act σ u c χ
 
-/-- Some labelling and reorientation makes every increasing basis positive. -/
+/-- After some relabelling, reorientation and choice of global sign, `χ` takes the
+value `+1` on every strictly increasing `r`-tuple of labels. -/
 def Cyclic {r n : ℕ} (χ : (Fin r → Fin n) → SignType) : Prop :=
   ∃ η, Isomorphic χ η ∧ ∀ x, StrictMono x → η x = 1
 
-/-- The chirotope of `n` real normal vectors. -/
+/-- The determinant signs of `n` real normal vectors. They form a chirotope when the
+vectors span the space. -/
 noncomputable def signs {r n : ℕ} (v : Fin n → Fin r → ℝ) (x : Fin r → Fin n) : SignType :=
   SignType.sign (Matrix.det (Matrix.of fun i => v (x i)))
 
@@ -123,8 +126,9 @@ def contraction (χ : (Fin r → Fin (n+1)) → SignType) (h : Fin (n+1)) :
     (Fin (contractionRank χ h) → Fin n) → SignType :=
   minor χ h (contractionRank χ h)
 
-/-- The number `two(h)`: complete topes of the deletion of `h`, counted up to
-antipody, for which both extensions to `h` are complete. -/
+/-- The number `two(h)`: half the number of complete topes of the deletion of `h`
+for which both extensions to `h` are complete, rounded down. For `n ≥ 1`, that is,
+if `h` is not the only element, this counts these topes up to antipody. -/
 noncomputable def doubleCells (χ : (Fin r → Fin (n+1)) → SignType) (h : Fin (n+1)) : ℕ :=
   Nat.card {T : Fin n → SignType // Complete (deletion χ h) T ∧
     Complete χ (Fin.insertNth (α := fun _ => SignType) h 1 T) ∧
@@ -132,14 +136,15 @@ noncomputable def doubleCells (χ : (Fin r → Fin (n+1)) → SignType) (h : Fin
 
 end
 
-/-- Two elements are inseparable if the product of their signs is the same in
-every signed circuit containing both. -/
+/-- Two distinct elements are inseparable if the product of their signs is the same
+in every signed circuit containing both. -/
 def Inseparable {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (e f : Fin n) : Prop :=
   ∃ s : SignType, ∀ (g : Fin (r+1) → Fin n) i j, g i = e → g j = f →
     circuit χ g i ≠ 0 → circuit χ g j ≠ 0 → circuit χ g i * circuit χ g j = s
 
-/-- Reversing the elements `σ i` with `u i = -1` makes `χ`, up to a global sign,
-alternating in the linear order `σ 0, σ 1, …`: all increasing bases are positive. -/
+/-- All `u i` are nonzero, and reversing the elements `σ i` with `u i = -1` makes `χ`,
+up to a global sign, alternating in the linear order `σ 0, σ 1, …`: it takes the value
+`+1` on every `r`-tuple of labels that is strictly increasing in this order. -/
 def Alternates {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (σ : Equiv.Perm (Fin n))
     (u : Fin n → SignType) : Prop :=
   (∀ e, u e ≠ 0) ∧ ∃ c : SignType, c ≠ 0 ∧ ∀ x, StrictMono x → act σ u c χ x = 1

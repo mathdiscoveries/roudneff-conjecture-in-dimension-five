@@ -393,7 +393,8 @@ noncomputable def survivors (r n V : ℕ) : ℕ → ℕ :=
       (force ih fun l => force (pat n V S) fun a =>
         Nat.xor l (Nat.land l (killMask n S S a (full (Nat.sub n 1)) 0))) ih
 
-/-- An upper bound for the number of complete cells of the table `V`. -/
+/-- For `1 ≤ n ≤ 10`, an upper bound for the number of complete cells of the table
+`V`. -/
 noncomputable def count (r n V : ℕ) : ℕ :=
   pop (Nat.sub n 1) 1 (survivors r n V (Nat.pow 2 n))
 

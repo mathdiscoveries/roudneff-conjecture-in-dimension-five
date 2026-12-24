@@ -204,7 +204,7 @@ lemma update_injective {B : Fin r → Fin n} (hB : Function.Injective B) (q : Fi
 /-- The entries of the `(r+1)`-tuple `(a, y)`. -/
 def entry (a : Fin n) (y : Fin r → Fin n) (k : Option (Fin r)) : Fin n := k.elim a y
 
-/-- The signed circuit of the `(r+1)`-tuple `(a, y)`. -/
+/-- The signed cofactors of the `(r+1)`-tuple `(a, y)`. They may all be zero. -/
 def bordered (χ : (Fin r → Fin n) → SignType) (a : Fin n) (y : Fin r → Fin n)
     (k : Option (Fin r)) : SignType := k.elim (χ y) fun i => -χ (Function.update y i a)
 

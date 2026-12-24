@@ -14,8 +14,8 @@ The rank of a deletion drops at a coloop, and the rank of a contraction drops
 unless the element is a loop. `minor` covers both cases. Restriction to the
 other elements carries complete topes to complete topes of the deletion. A sign
 vector whose two extensions are both complete is a complete tope of the
-contraction. Counting the fibres of the restriction gives the two inequalities
-of the recursion. -/
+contraction. On a ground set of at least two elements, counting the fibres of the
+restriction gives the two inequalities of the recursion. -/
 
 @[expose] public section
 namespace RoudneffConjectureDim
@@ -52,8 +52,9 @@ def contraction (χ : (Fin r → Fin (n+1)) → SignType) (h : Fin (n+1)) :
     (Fin (contractionRank χ h) → Fin n) → SignType :=
   minor χ h (contractionRank χ h)
 
-/-- The number `two(h)`: complete topes of the deletion of `h`, counted up to
-antipody, for which both extensions to `h` are complete. -/
+/-- The number `two(h)`: half the number of complete topes of the deletion of `h`
+for which both extensions to `h` are complete, rounded down. For `n ≥ 1`, that is,
+if `h` is not the only element, this counts these topes up to antipody. -/
 noncomputable def doubleCells (χ : (Fin r → Fin (n+1)) → SignType) (h : Fin (n+1)) : ℕ :=
   Nat.card {T : Fin n → SignType // Complete (deletion χ h) T ∧
     Complete χ (Fin.insertNth (α := fun _ => SignType) h 1 T) ∧

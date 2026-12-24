@@ -70,7 +70,8 @@ def completeMask (x : ℕ) : ℕ :=
     let m := negativeAt i
     y &&& (((T &&& m) >>> (1 <<< i)) ||| ((T &&& (fullCube-m)) <<< (1 <<< i)))) T
 
-/-- Count set bits up to the dimension of the full cube. -/
+/-- Count set bits up to the given limit. In `sevenCount` the limit is 128, the number
+of vertices of the full cube. -/
 noncomputable def countBits : ℕ → ℕ → ℕ :=
   Nat.rec (motive := fun _ => ℕ → ℕ) (fun _ => 0) fun _ prev x =>
     if x = 0 then 0 else 1 + prev (x &&& (x-1))

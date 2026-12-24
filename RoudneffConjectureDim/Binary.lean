@@ -123,7 +123,8 @@ lemma digits_halve (w N X : ℕ) (hw : 1 ≤ w) :
     rw [digits,a,b,ih,show 2*(N+1) = 2*N+1+1 by omega,digits,digits,
       Nat.div_div_eq_div_mul,← pow_add,← two_mul,add_assoc]
 
-/-- Population count of a number with `2^k` digits of width `w`. -/
+/-- The sum of the digits of a number with `2^k` digits of width `w ≥ 1`. For `w = 1`
+this is the population count. -/
 noncomputable def pop : ℕ → ℕ → ℕ → ℕ :=
   Nat.rec (motive := fun _ => ℕ → ℕ → ℕ) (fun _ X => X) fun k ih w X =>
     ih (Nat.mul 2 w) (halve (halfMask w (Nat.pow 2 k)) w X)

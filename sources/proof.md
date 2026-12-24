@@ -1,8 +1,10 @@
 # Proof of Theorems A and B
 
+> This package omits the external script described here.
+
 The definitions and statements are in `target.md`. The proof has a structural
 part (Sections 1–4), a finite computation (Section 5, carried out by
-Reported external computations (not included in this standalone package)) and the conclusion (Section 6).
+the external script) and the conclusion (Section 6).
 
 **Idea.** For a uniform arrangement on at least two elements, deleting h
 loses at most as many complete cells as the contraction at h has. For d ≥ 3
@@ -47,7 +49,7 @@ Facts used (reference [B]: Björner, Las Vergnas, Sturmfels, White, Ziegler,
 * (Q5) Uniform oriented matroids of rank 2 are realizable by vectors in the
   plane.
 * (Q6) κ(A_{d+1}(n)) = C_d(n) for d ≥ 2 and n ≥ d+1 (Forge and Ramírez Alfonsín, quoted in
-arXiv:2303.14212v1, Section 1). Reported external computations (not included in this standalone package) recounts all instances with
+  arXiv:2303.14212v1, Section 1). The external script recounts all instances with
   d ≤ 5, n ≤ 11.
 * (Q7) Every oriented matroid M is a weak-map image of a uniform oriented
   matroid M′ of the same rank on the same elements [B, Section 7.7,
@@ -277,7 +279,7 @@ Any solution not among ±σ_j is recorded as possibly non-cyclic.
 
 ### 5.2 Results
 
-Each line is the output of reported external computations (not included in this standalone package). The base N is the cyclic matroid with
+Each line is the output of the external script. The base N is the cyclic matroid with
 n−1 elements unless stated otherwise.
 
 | | (d,n) | κ(N) | K | t | recorded solutions |
@@ -373,7 +375,7 @@ In every case cyclic matroids attain C_d(n) by (Q6). For n ≥ 2d+1 this value i
 There is no circularity: the d = 2 case of Theorem A used in Theorem B is
 Lemma 7 with Lemma 9, and neither depends on Theorem B.
 
-## 7. What reported external computations (not included in this standalone package) checks
+## 7. What the external script checks
 
 * F1–F9, with the recorded solutions compared to the explicit cyclic ones.
 * A control: for (4,9), K = 35 and no bound t, the search finds exactly the 8

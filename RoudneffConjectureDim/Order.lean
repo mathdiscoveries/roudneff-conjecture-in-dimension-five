@@ -23,14 +23,15 @@ namespace RoudneffConjectureDim
 open Finset
 open scoped symmDiff
 
-/-- Two elements are inseparable if the product of their signs is the same in
-every signed circuit containing both. -/
+/-- Two distinct elements are inseparable if the product of their signs is the same
+in every signed circuit containing both. -/
 def Inseparable {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (e f : Fin n) : Prop :=
   ∃ s : SignType, ∀ (g : Fin (r+1) → Fin n) i j, g i = e → g j = f →
     circuit χ g i ≠ 0 → circuit χ g j ≠ 0 → circuit χ g i * circuit χ g j = s
 
-/-- Reversing the elements `σ i` with `u i = -1` makes `χ`, up to a global sign,
-alternating in the linear order `σ 0, σ 1, …`: all increasing bases are positive. -/
+/-- All `u i` are nonzero, and reversing the elements `σ i` with `u i = -1` makes `χ`,
+up to a global sign, alternating in the linear order `σ 0, σ 1, …`: it takes the value
+`+1` on every `r`-tuple of labels that is strictly increasing in this order. -/
 def Alternates {r n : ℕ} (χ : (Fin r → Fin n) → SignType) (σ : Equiv.Perm (Fin n))
     (u : Fin n → SignType) : Prop :=
   (∀ e, u e ≠ 0) ∧ ∃ c : SignType, c ≠ 0 ∧ ∀ x, StrictMono x → act σ u c χ x = 1
@@ -105,8 +106,9 @@ lemma positive_table (pos : ∀ x, StrictMono x → χ x = 1) (B : Finset ℕ) :
 lemma positive_uniform (h : Chirotope χ) (pos : ∀ x, StrictMono x → χ x = 1) : Uniform χ :=
   h.uniform_of_increasing fun x hx => by rw [pos x hx]; decide
 
-/-- For the alternating chirotope a pair is inseparable if the parity of the
-number of circuit elements below either of the two is constant. -/
+/-- For the alternating chirotope two distinct elements `e` and `f` are inseparable
+exactly when the number of elements below `e` plus the number below `f` has the same
+parity in all `(r+1)`-sets of labels containing both. -/
 lemma inseparable_sets (h : Chirotope χ) (pos : ∀ x, StrictMono x → χ x = 1) {e f : Fin n}
     (ne : e ≠ f) : Inseparable χ e f ↔ ∃ t : ZMod 2, ∀ B ⊆ range n, B.card = r+1 →
       (e:ℕ) ∈ B → (f:ℕ) ∈ B →

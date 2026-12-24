@@ -306,8 +306,8 @@ theorem cyclic_example (r n : ℕ) (hr : 3 ≤ r) (hn : r ≤ n) :
     rw [range_orderEmbOfFin] <;> exact sub (by simp)
 
 /-- In rank `r ≥ 3` and on at least `r+3` elements, a uniform chirotope is not cyclic if
-some labelling and reorientation makes the first `r` elements its only negative
-increasing basis. -/
+some relabelling, reorientation and choice of global sign makes the first `r` elements
+its only negative increasing basis. -/
 theorem OneNegative.noncyclic (hr : 3 ≤ r) (hn : r+3 ≤ n) (h : Chirotope χ) (hu : Uniform χ)
     (k : OneNegative χ) : ¬ Cyclic χ := by
   rw [cyclic_iff hr h hu,not_not]

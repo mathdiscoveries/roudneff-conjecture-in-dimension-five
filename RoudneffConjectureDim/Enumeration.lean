@@ -12,7 +12,7 @@ namespace RoudneffConjectureDim
 open Finset
 open scoped symmDiff
 
-/-- Independent k-sets in a path of length m starting at a. -/
+/-- Independent `k`-sets in the path on the `m` consecutive vertices from `a` on. -/
 def spaced (a m k : ℕ) : Finset (Finset ℕ) :=
   (powersetCard k (Ico a (a+m))).filter fun y => ∀ j ∈ y, j+1 ∉ y
 
