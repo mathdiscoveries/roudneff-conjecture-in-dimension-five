@@ -16,12 +16,12 @@ sources:
 - title: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
   authors:
   - Tyler B. Hughes
-  id: https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five
+  id: "https://doi.org/10.5281/zenodo.25575101"
   type: paper
-  location: https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five
+  location: "https://doi.org/10.5281/zenodo.25575101"
   relationship: formalizes
   author_endorsement: participated
-  note: "Theorems A and B are formalized for arrangements given by oriented matroids. The finite searches are replaced by a verified search in Lean."
+  note: "Theorems A and B are formalized for arrangements given by oriented matroids. The finite searches are replaced by a verified search in Lean. Companion page: https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five."
 - title: "Roudneff's Conjecture in Dimension 4"
   authors:
   - Rangel Hernández-Ortiz
