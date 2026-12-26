@@ -1,0 +1,51 @@
+{
+  "checks": [
+    {
+      "detail": "",
+      "name": "formula_nine",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "formula_ten",
+      "ok": true
+    },
+    {
+      "detail": "",
+      "name": "formula_eleven",
+      "ok": true
+    }
+  ],
+  "input_params": [],
+  "schema": "paper-numbers-v1",
+  "tables": {},
+  "values": {
+    "eleven": {
+      "auxiliary": false,
+      "key": "eleven",
+      "note": "Complete cyclic cells on 11 elements in dimension five",
+      "ratio": null,
+      "raw": "176",
+      "tex": "176",
+      "word": "one hundred seventy-six"
+    },
+    "nine": {
+      "auxiliary": false,
+      "key": "nine",
+      "note": "Complete cyclic cells on 9 elements in dimension five",
+      "ratio": null,
+      "raw": "102",
+      "tex": "102",
+      "word": "one hundred two"
+    },
+    "ten": {
+      "auxiliary": false,
+      "key": "ten",
+      "note": "Complete cyclic cells on 10 elements in dimension five",
+      "ratio": null,
+      "raw": "132",
+      "tex": "132",
+      "word": "one hundred thirty-two"
+    }
+  }
+}
