@@ -1,6 +1,6 @@
-# RoudneffConjectureDim
+# Roudneff's conjecture in dimension five
 
-Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of **Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement** (`arxiv-2303-14212-roudneff-s-conjecture-in-dimens-prove`).
+Lean 4 (`v4.35.0` + Mathlib `v4.35.0`) formalization of **Roudneff's conjecture in dimension five** (`roudneff-conjecture-in-dimension-five`).
 
 A cell of an arrangement of n pseudohyperplanes in projective d-space is complete if every pseudohyperplane bounds it. Write
 

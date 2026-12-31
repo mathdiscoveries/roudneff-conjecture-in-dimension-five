@@ -1,6 +1,6 @@
 version: v0.4
 project:
-  name: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
+  name: "Roudneff's conjecture in dimension five"
   description: "In a rank d+1 oriented matroid without loops or parallel pairs, a complete projective cell is a pair of opposite topes admitting every single sign reversal. For dimensions two through five and every size at least d+1 the cyclic arrangement alone maximizes their number up to relabelling and reorientation. In dimension five from eleven walls onward this maximum is the sum of the first four entries of row n-1 of Pascal's triangle. Roudneff reduced the upper bound for n ≥ 2d+1 to simple arrangements of size 2d+1. The dimension-four bound and the deletion and contraction inequality were known. Here the Lean kernel checks the finite searches. The bound with cyclic uniqueness for all d ≥ 2 and n ≥ d+1 is equivalent to its restriction to d+1 ≤ n ≤ 2d+1 in every such dimension. Lean proves 23 of 23 compared statements (5 main and 18 supporting) in the oriented matroid model. AI systems generated and checked the proofs. No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/roudneff-conjecture-in-dimension-five"
   authors:
   - Tyler B. Hughes
@@ -13,7 +13,7 @@ classification:
   msc2020:
   - 52C40
 sources:
-- title: "Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
+- title: "Roudneff's conjecture in dimension five"
   authors:
   - Tyler B. Hughes
   id: "https://doi.org/10.5281/zenodo.25575101"
@@ -133,7 +133,7 @@ automation:
       hardware: cloud build VM
     prompting_notes: Formalize the supplied complete-cell argument.
   spend_usd: not tracked
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed local mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (archived lake build and Verify.lean axiom checks on the implementation library) performed mechanical proof checking (Challenge.lean holds Palomar Comparator sorry placeholders; verification/Comparator checking of Solution.lean against Challenge.lean runs in the Palomar submission pipeline after submission). Specific AI model names, versions, and prompt transcripts are not included in this archive (models: []). No human mathematician has yet refereed the proof."
 fidelity:
   divergences: "Arrangements of pseudohyperplanes are represented by chirotopes, as in the definition of the problem. The topological representation theorem is not formalized."
 review:

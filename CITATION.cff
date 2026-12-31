@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this Lean 4 formalization, please cite it as below."
-title: "RoudneffConjectureDim: Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement"
+title: "Roudneff's conjecture in dimension five"
 type: software
 authors:
   - family-names: Hughes

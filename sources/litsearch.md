@@ -3,7 +3,7 @@
 > This package omits the external script described here.
 
 Claim: Roudneff's conjecture in dimension five, with uniqueness of the cyclic arrangement
-Pod: arxiv-2303-14212-roudneff-s-conjecture-in-dimens-prove; role: novelty.
+Role: novelty.
 Written with the external script (the literature-search skill).
 
 ## Budget
@@ -16,8 +16,8 @@ Written with the external script (the literature-search skill).
 | 2026-12-22T02:09:48Z | datacite |  |  | Knauer AND (Roudneff OR pseudohyperplanes OR "complete cells") | 2 | 2 | records/20261222T020948Z-datacite-knauer-and-roudneff-or-pseudohyperplanes.json |
 | 2026-12-22T02:09:54Z | oeis |  |  | complete cells | 10+ | 10 | records/20261222T020954Z-oeis-complete-cells.json |
 | 2026-12-22T02:09:59Z | zbmath |  |  | Roudneff complete cells | 4 | 4 | records/20261222T020959Z-zbmath-roudneff-complete-cells.json |
-| 2026-12-22T02:11:53Z | scholar | arxiv-2303-14212-roudneff-s-conjecture-in-dimens-prove | novelty | Roudneff conjecture complete cells dimension five |  | 10 | records/20261222T021005Z-scholar-roudneff-conjecture-complete-cells-dimen.json |
-| 2026-12-22T02:12:05Z | core | arxiv-2303-14212-roudneff-s-conjecture-in-dimens-prove | novelty | Roudneff complete cells | 9100655 | 10 | records/20261222T021204Z-core-roudneff-complete-cells.json |
+| 2026-12-22T02:11:53Z | scholar |  | novelty | Roudneff conjecture complete cells dimension five |  | 10 | records/20261222T021005Z-scholar-roudneff-conjecture-complete-cells-dimen.json |
+| 2026-12-22T02:12:05Z | core |  | novelty | Roudneff complete cells | 9100655 | 10 | records/20261222T021204Z-core-roudneff-complete-cells.json |
 | 2026-12-22T02:12:48Z | datacite |  |  | Montejano AND (Roudneff OR Roudenff OR "neighborly reorientations") | 7 | 7 | records/20261222T021248Z-datacite-montejano-and-roudneff-or-roudenff-or-ne.json |
 | 2026-12-22T02:13:32Z | datacite |  |  | Roudneff OR "complete cells" AND pseudohyperplanes | 1 | 1 | records/20261222T021332Z-datacite-roudneff-or-complete-cells-and-pseudohyp.json |
 
