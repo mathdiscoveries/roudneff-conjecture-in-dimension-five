@@ -1,384 +1,360 @@
 {
   "schema_version": 2,
-  "discipline": "pure-math",
   "sources_sha256": "2c303e95801f5a48ce50463513a67d87f991ad1800fb7583216def4ececb7a0f",
+  "discipline": "pure-math",
   "verdict": "PASS",
   "blocking_reds": 0,
   "scope": {
     "axiom_reports": 573,
-    "specification_definitions": 26,
     "compared_theorems": 23,
     "supporting": 550,
-    "note": "Verify.lean queries 23 compared and 550 supporting theorem names. The 26 definition comparisons include 24 definitions or structures and two constructors. The receipt lists 202 trusted definition entries separately. The query count covers the listed names only. Helpers, generated declarations and sanity checks need not have standalone #print axioms reports. The 23 rows cover 15 numbered claims and two supporting real-vector statements."
+    "note": "RoudneffConjectureDim/Verify.lean runs #print axioms on 573 declarations: the 23 library theorems that prove the statements compared in Challenge.lean and 550 other declarations. Verify.lean queries no other declaration, and a program wrote these counts from Lean's own list after the audit. Declarations without a query of their own, such as the tests in RoudneffConjectureDim/Sanity.lean, are not counted. compared_theorems are those listed in comparator.json, and supporting is the rest of the queries. No Lean build was run for this reconciliation; the build and axiom results are those recorded in RoudneffConjectureDim/receipt.json."
   },
   "claims": [
     {
       "id": "C1",
-      "claim_id": "C1",
-      "is_main": true,
       "informal_statement": "Let 2 ≤ d ≤ 5 and n ≥ d + 1. Every arrangement of n\npseudohyperplanes in P^d, simple or not, has at most C_d(n) complete cells,\nand an arrangement with exactly C_d(n) complete cells is isomorphic to the\ncyclic arrangement.",
       "lean_theorem": "RoudneffConjectureDim.theorem_A",
       "lean_statement_sha256": "4e63fa645b64e3d38abb22ce7169ace332751a9e3fd967e311b525a4e784eb11",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "justification": "All arrangements in the inclusive dimension and size ranges are covered. Equality is equivalent to Cyclic, and cyclic_unique identifies the isomorphism class.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_A_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_A_witness",
+      "justification": "RoudneffConjectureDim.theorem_A has the same range 2 ≤ d ≤ 5 and n ≥ d+1 and asks only RoudneffConjectureDim.Arrangement, so nonsimple arrangements are included. It gives the bound RoudneffConjectureDim.cellBound d n and equality if and only if RoudneffConjectureDim.Cyclic holds. That any two cyclic arrangements of one type are isomorphic is RoudneffConjectureDim.cyclic_unique."
     },
     {
       "id": "C2",
-      "claim_id": "C2",
-      "is_main": true,
       "informal_statement": "In dimension five and for n at least 11 the bound is 1 + (n-1) + C(n-1,2) + C(n-1,3), with equality exactly for the cyclic arrangement.",
       "lean_theorem": "RoudneffConjectureDim.dimension_five",
       "lean_statement_sha256": "e490ba191722a90a7088c5081e8caeda1a10ecbf89e2322abb90749bb186c2b5",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "justification": "Rank six and n ≥ 11 give the four displayed terms, with equality equivalent to cyclicity for arbitrary arrangements.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.dimension_five_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.dimension_five_witness",
+      "justification": "RoudneffConjectureDim.dimension_five states the explicit sum 1 + (n-1) + C(n-1,2) + C(n-1,3) for rank 6 and every n ≥ 11, for all arrangements, with equality if and only if the arrangement is cyclic."
     },
     {
       "id": "C3",
-      "claim_id": "C3",
-      "is_main": true,
       "informal_statement": "In dimension five the bound C_5(n) holds for all n at least 6, and its values at 9, 10 and 11 are 102, 132 and 176.",
       "lean_theorem": "RoudneffConjectureDim.dimension_five_small",
       "lean_statement_sha256": "05606a5fba9db49f7f41dff6e983c8e628e48f6d808b11f8abf3369a0c0b7024",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "inapplicable",
-      "justification": "The first conjunct covers every n ≥ 6. The three remaining conjuncts evaluate the bound at 9, 10 and 11."
+      "justification": "RoudneffConjectureDim.dimension_five_small is the conjunction of the bound for every arrangement of rank 6 on n ≥ 6 elements and the three values 102, 132 and 176. It has no outer hypotheses. Its inner quantifier is not empty: RoudneffConjectureDim.Sanity.dimension_five_attained gives an arrangement of 11 hyperplanes with 176 complete cells."
     },
     {
       "id": "C4",
-      "claim_id": "C4",
-      "is_main": true,
       "informal_statement": "Let d ≥ 3. Suppose that 1. every simple arrangement of\nm ≥ 2d + 1 pseudohyperplanes in P^{d−1} has at most C_{d−1}(m) complete\ncells, and 2. every simple arrangement of 2d + 1 pseudohyperplanes in P^d has\nat most C_d(2d+1) complete cells, with equality only for the cyclic\narrangement. Then for every n ≥ 2d + 1, every arrangement of n\npseudohyperplanes in P^d, simple or not, has at most C_d(n) complete cells,\nwith equality only for the cyclic arrangement.",
       "lean_theorem": "RoudneffConjectureDim.theorem_B",
       "lean_statement_sha256": "1a76d61b27823c5866afedda1387d28bc08062a6a48c2da9ef673e51251d4af5",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "required",
-      "justification": "The lower dimension needs only a simple bound for every m ≥ 2d+1. The same dimension needs the simple bound with rigidity at 2d+1. Extremal then includes nonsimple inputs and both equality directions.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_B_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.theorem_B_witness",
+      "justification": "In RoudneffConjectureDim.theorem_B the hypotheses `one` and `two` are assumptions 1 and 2 of the claim, both asked for simple arrangements only, and no other premise occurs. The conclusion RoudneffConjectureDim.Extremal covers simple and nonsimple arrangements for every n ≥ 2d+1. It states equality as an equivalence, which contains the claimed direction."
     },
     {
       "id": "C5",
-      "claim_id": "C5",
-      "is_main": true,
       "informal_statement": "Consequently Conjecture 4.4 holds for all\nn ≥ d + 1 ≥ 3 if and only if it holds for all pairs (d, n) with\nd + 1 ≤ n ≤ 2d + 1 and d ≥ 2.",
       "lean_theorem": "RoudneffConjectureDim.small_cases_suffice",
       "lean_statement_sha256": "c6ff854a635a0d731be15c0aefb90206fb83763bfd93bf3f723b4beb5446a7a5",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": true,
       "witness_coverage": "inapplicable",
-      "justification": "Both sides quantify over all d ≥ 2 and n ≥ d+1. Only the restricted side adds n ≤ 2d+1. Extremal includes rigidity."
+      "justification": "RoudneffConjectureDim.small_cases_suffice is the same equivalence. Each side ranges over all d ≥ 2 together, as in the claim, and RoudneffConjectureDim.Extremal with RoudneffConjectureDim.cellBound is Conjecture 4.4 for one pair (d,n). Neither side is asserted on its own."
     },
     {
-      "id": "C6a",
-      "claim_id": "C6a",
-      "is_main": false,
+      "id": "C6-count",
       "informal_statement": "For d ≥ 2 and n ≥ d+1, every cyclic arrangement is simple and has\nexactly C_d(n) complete cells",
       "lean_theorem": "RoudneffConjectureDim.cyclic_count",
       "lean_statement_sha256": "41e107e31a4815f24ba21c34a59f1ade6e0e0ec5fdd90717ede6ae8db8d34196",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "Cyclicity implies uniformity and the stated count for each admissible arrangement.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_count_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_count_witness",
+      "justification": "RoudneffConjectureDim.cyclic_count concludes RoudneffConjectureDim.Uniform and the exact count RoudneffConjectureDim.cellBound d n for every cyclic arrangement with d ≥ 2 and n ≥ d+1. A direct count over all sign vectors agreed for d = 2 to 5 and n from d+1 to 9."
     },
     {
-      "id": "C6b",
-      "claim_id": "C6b",
-      "is_main": false,
+      "id": "C6-large",
       "informal_statement": "For d ≥ 1 and n ≥ 2d+1,\nthe first two terms vanish and C_d(n) = Σ_{i=0}^{d−2} C(n−1, i)",
       "lean_theorem": "RoudneffConjectureDim.cellBound_large",
       "lean_statement_sha256": "30df4aba313314a12173d509ca82b6c745770ba1ab5e049c052cf566165b6ca1",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "At n ≥ 2d+1 each omitted binomial has lower index larger than its upper index. The range has d−1 terms.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_large_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_large_witness",
+      "justification": "RoudneffConjectureDim.cellBound_large states that RoudneffConjectureDim.cellBound d n equals the sum over i < d-1 for d ≥ 1 and n ≥ 2d+1. This says that the first two terms, which are natural numbers, vanish."
     },
     {
-      "id": "C6c",
-      "claim_id": "C6c",
-      "is_main": false,
+      "id": "C6-exists",
       "informal_statement": "For d ≥ 2 and n ≥ d+1, a cyclic arrangement of n real\nhyperplanes exists in projective dimension d",
       "lean_theorem": "RoudneffConjectureDim.cyclic_exists",
       "lean_statement_sha256": "d5ece5027035d4a332c7532b97885ca5b2cd5cb0f202983e64be1828c02e2e23",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "The existential family has real coordinates, and its determinant signs satisfy Arrangement and Cyclic.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_exists_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_exists_witness",
+      "justification": "RoudneffConjectureDim.cyclic_exists gives n real vectors of length d+1 whose determinant signs form an arrangement that is cyclic, for all d ≥ 2 and n ≥ d+1."
     },
     {
-      "id": "C6d",
-      "claim_id": "C6d",
-      "is_main": false,
+      "id": "C6-unique",
       "informal_statement": "Two cyclic arrangements of the same size and dimension are isomorphic",
       "lean_theorem": "RoudneffConjectureDim.cyclic_unique",
       "lean_statement_sha256": "af81381ab710fbee71ef709912b78907446e73ea2285bbc0c938edf93a7fdacf",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "The two inputs share d and n. The output permits precisely relabelling, reorientation and an overall sign.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_unique_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_unique_witness",
+      "justification": "RoudneffConjectureDim.cyclic_unique takes two cyclic arrangements of the same rank d+1 and the same number of elements and gives RoudneffConjectureDim.Isomorphic between them, with no lower bound on d."
     },
     {
-      "id": "C7a",
-      "claim_id": "C7a",
-      "is_main": false,
-      "informal_statement": "Let M be uniform on a set E of at least\ntwo elements and let h ∈ E. Let two(h) be\nthe number of pairs ±T of complete topes T of M\\h for which both extensions\n(T,+), (T,−) are complete in M. Then κ(M) ≤ κ(M\\h) + two(h) and\ntwo(h) ≤ κ(M/h)",
+      "id": "C7-recursion",
+      "informal_statement": "Let M be uniform of rank r ≥ 2 and h ∈ E.\nLet two(h) be the number of pairs ±T of complete topes T of M\\h for which both extensions\n(T,+), (T,−) are complete in M. Then κ(M) ≤ κ(M\\h) + two(h) and\ntwo(h) ≤ κ(M/h)",
       "lean_theorem": "RoudneffConjectureDim.recursion",
       "lean_statement_sha256": "14472ad09c76cd5fddf9974cf79a9db57a16c7a9a6d99a6a163b8a5b7867b876",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "There are n+1 labels with n ≥ 1. Both inequalities concern the same arbitrary label and the same doubleCells count for every rank.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.recursion_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.recursion_witness",
+      "justification": "RoudneffConjectureDim.recursion states both inequalities, with RoudneffConjectureDim.deletion, RoudneffConjectureDim.contraction and RoudneffConjectureDim.doubleCells for M\\h, M/h and two(h). It assumes at least two elements and no bound on the rank. A uniform oriented matroid of rank r ≥ 2 has at least two elements, so the claim is contained. The halvings are exact there by RoudneffConjectureDim.even_complete."
     },
     {
-      "id": "C7b",
-      "claim_id": "C7b",
-      "is_main": false,
-      "informal_statement": "For d ≥ 3 and n ≥ d+2, C_d(n−1) + C_{d−1}(n−1) − C_d(n) =\nC(d−1, n−d−2) + C(d−2, n−d−3)",
+      "id": "C7-pascal",
+      "informal_statement": "For d ≥ 3 and n ≥ d+2, C_d(n−1) + C_{d−1}(n−1) − C_d(n) =\nC(d−1, n−d−2) + C(d−2, n−d−3)\", with C(a,−1) = 0",
       "lean_theorem": "RoudneffConjectureDim.cellBound_pascal",
       "lean_statement_sha256": "3b75edb925ef047a75ae8f314bc2cedc765c05246facafb9ca0f3b44811f4531",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "Set n = d+2+k. The additive equality includes the k = 0 branch with the second correction zero.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_pascal_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cellBound_pascal_witness",
+      "justification": "RoudneffConjectureDim.cellBound_pascal is the identity with n = d+2+k, which runs over all n ≥ d+2. The difference is written additively, and the branch k = 0 is the convention C(a,−1) = 0."
     },
     {
-      "id": "C7c",
-      "claim_id": "C7c",
-      "is_main": false,
-      "informal_statement": "So `deletion` and `contraction` are the\nusual minors for every element of every oriented matroid. `minors_chirotope`\nproves that they are oriented matroids, and that they are uniform if M is.",
+      "id": "C7-minors",
+      "informal_statement": "`minors_chirotope`\nproves that they are oriented matroids, and that they are uniform if M is",
       "lean_theorem": "RoudneffConjectureDim.minors_chirotope",
       "lean_statement_sha256": "1d57c8211f0b92343d8023b66506a5faa91ff747e98cdacc876a433e9bfba2de",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "The basis tests select the ranks also for loops and coloops. Both minor chirotope statements are unconditional on uniformity, and uniformity is preserved when present.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.minors_chirotope_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.minors_chirotope_witness",
+      "justification": "RoudneffConjectureDim.minors_chirotope proves RoudneffConjectureDim.Chirotope for the deletion and the contraction of every oriented matroid at every element, and RoudneffConjectureDim.Uniform for both when the given map is uniform."
     },
     {
       "id": "C8",
-      "claim_id": "C8",
-      "is_main": false,
       "informal_statement": "A uniform oriented matroid of rank r on\nn ≤ r+2 elements is cyclic.",
       "lean_theorem": "RoudneffConjectureDim.low_corank_cyclic",
       "lean_statement_sha256": "bd0575f70fcd409666dd394fd9ec7ab2e7357c9213abe0ef23f66b89afbe4798",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "All ranks including zero and both endpoint coranks are covered. A chirotope has a nonzero tuple, forcing n ≥ r.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.low_corank_cyclic_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.low_corank_cyclic_witness",
+      "justification": "RoudneffConjectureDim.low_corank_cyclic has exactly these hypotheses, for every rank r ≥ 0."
     },
     {
       "id": "C9",
-      "claim_id": "C9",
-      "is_main": false,
       "informal_statement": "Let M be uniform of rank 3 on n ≥ 4 elements\nwith κ(M) > 0. Then M is cyclic.",
       "lean_theorem": "RoudneffConjectureDim.plane_cyclic",
       "lean_statement_sha256": "627ebeca8a2f9d71082d2b01366fe87aece97ba745c58dd3ceea502281b43c30",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "Every uniform rank-three chirotope here satisfies Arrangement by uniform_arrangement. The theorem also allows n = 3.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.plane_cyclic_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.plane_cyclic_witness",
+      "justification": "RoudneffConjectureDim.plane_cyclic states this for uniform arrangements of rank 3 without the condition n ≥ 4. The condition on pairs in RoudneffConjectureDim.Arrangement follows from uniformity here (RoudneffConjectureDim.uniform_arrangement), so no matroid of the claim is left out."
     },
     {
       "id": "C10",
-      "claim_id": "C10",
-      "is_main": false,
       "informal_statement": "Let d ≥ 2 and n ≥ d+1. Suppose\nevery uniform M′ of type (d,n) has κ(M′) ≤ C_d(n), with equality only if M′ is\ncyclic. Then every non-uniform oriented matroid M of type (d,n) has\nκ(M) < C_d(n).",
       "lean_theorem": "RoudneffConjectureDim.nonsimple_lt",
       "lean_statement_sha256": "e79fb696a807687705f2f622f36a5f9fe4e4c0b72244a73085b2094213f0767c",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "Uniform inputs supply the pair condition. The strict inequality applies to any nonuniform chirotope at the same parameters, including those with loops or parallel elements under the full-sign convention.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.nonsimple_lt_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.nonsimple_lt_witness",
+      "justification": "In RoudneffConjectureDim.nonsimple_lt the hypothesis `simple` is the assumption of the claim. It is asked only for arrangements, which by RoudneffConjectureDim.uniform_arrangement is no restriction for uniform maps with d ≥ 2 and n ≥ d+1. The conclusion is the strict bound for every chirotope that is not uniform, loops and parallel elements allowed."
     },
     {
       "id": "C11",
-      "claim_id": "C11",
-      "is_main": false,
-      "informal_statement": "For the Lean bounds, T(3,7) ≤ 5, T(3,8) ≤ 6, T(3,9) ≤ 7, T(4,8) ≤ 28, T(4,9) ≤\n34, T(4,10) ≤ 43,\nT(5,9) ≤ 98, T(5,10) ≤ 131 and T(5,11) ≤ 174, where T(d,n) is the largest\nnumber of complete cells of a noncyclic uniform M of type (d,n).",
+      "informal_statement": "T(3,7) ≤ 5, T(3,8) ≤ 6, T(3,9) ≤ 7, T(4,8) ≤ 28, T(4,9) ≤\n34, T(4,10) ≤ 43,\nT(5,9) ≤ 98, T(5,10) ≤ 131 and T(5,11) ≤ 174, where T(d,n) is the largest\nnumber of complete cells of a noncyclic uniform M of type (d,n)",
       "lean_theorem": "RoudneffConjectureDim.finite_bounds",
       "lean_statement_sha256": "19e495106051b71e51929dda06b59e01db5fe05efb730e2f3ac8be784375ae94",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "inapplicable",
-      "justification": "The nine universal upper bounds agree entry by entry, including 174 at (5,11). Uniformity implies the pair condition in these ranks. Attainment is unnecessary."
+      "justification": "RoudneffConjectureDim.finite_bounds is the conjunction of these nine bounds, each in the form RoudneffConjectureDim.NoncyclicBound. Uniform maps of these types are arrangements (RoudneffConjectureDim.uniform_arrangement). It has no outer hypotheses. The class bounded at (3,8) is not empty, by RoudneffConjectureDim.Sanity.simple_six and RoudneffConjectureDim.Sanity.cyclic_no."
     },
     {
       "id": "C12",
-      "claim_id": "C12",
-      "is_main": false,
       "informal_statement": "For d at least 3 a noncyclic simple arrangement of at least d+5 elements has at most C_d - (d-1) complete cells, or after relabelling its deletion and contraction at the last element are both noncyclic.",
       "lean_theorem": "RoudneffConjectureDim.noncyclic_step",
       "lean_statement_sha256": "3b09fec724ec583c9d92c82eb40560d5481619102476c68f10bc83d0e9c43bd6",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "Total size is n+1 ≥ d+5. The loss is additive. Both minors use one transformed input. Surviving signs restrict to the minors and the contracted sign becomes a global factor, so the permutation alone suffices.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.noncyclic_step_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.noncyclic_step_witness",
+      "justification": "RoudneffConjectureDim.noncyclic_step has n+1 elements with n ≥ d+4, hence at least d+5, and d ≥ 3. The first alternative is completeCells + (d-1) ≤ C_d, which is the claimed bound without subtraction. In the second, one isomorphic copy has RoudneffConjectureDim.deleteLast and RoudneffConjectureDim.quotientLast both noncyclic."
     },
     {
       "id": "C13",
-      "claim_id": "C13",
-      "is_main": false,
       "informal_statement": "Let N be cyclic of rank r ≥ 2 on m ≥ r+2\nelements, with order 1,…,m in which some reorientation is alternating. Then\ndistinct e, f\nare inseparable iff they are neighbours in the cyclic order 1,2,…,m,1. Hence N\ndetermines this cyclic order up to reversal. Moreover, for every linear order\nobtained by cutting the cyclic order at any place, in either direction, there is a\nreorientation of N that is alternating for it, unique up to reorienting all\nelements.",
       "lean_theorem": "RoudneffConjectureDim.cyclic_order",
       "lean_statement_sha256": "db3bff5015485bf96e6216cd6f4e38bac2413d2bbafc9b7e146157fc360cce49",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "For m = n+1 the three conjuncts express adjacency at distinct positions, all alternating orders as rotations or reflections, and uniqueness of signs up to simultaneous negation.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_order_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.cyclic_order_witness",
+      "justification": "RoudneffConjectureDim.cyclic_order has m = n+1 and a given alternating order. Its first part is the description of inseparable pairs as neighbours, with addition modulo m. Its second part says that exactly the rotations and reflections of the order have an alternating reorientation, which contains both the determination up to reversal and the existence for every cut. Its third part is uniqueness up to a global reversal."
     },
     {
-      "id": "C14a",
-      "claim_id": "C14a",
-      "is_main": false,
+      "id": "C14-deletions",
       "informal_statement": "Let M be uniform of rank r ≥ 2 on n ≥ r+4\nelements. If M\\e is cyclic for every e, then M is cyclic",
       "lean_theorem": "RoudneffConjectureDim.glue_deletions",
       "lean_statement_sha256": "60fc4596395521515fa45cfb20ebae28b89e4d2f8e6762211650291171acda8c",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "All deletions are tested at size n+1 ≥ r+4. The proof also covers ranks below two.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_deletions_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_deletions_witness",
+      "justification": "RoudneffConjectureDim.glue_deletions is this statement for M on n+1 ≥ r+4 elements, for every rank r, with RoudneffConjectureDim.deletion at each element."
     },
     {
-      "id": "C14b",
-      "claim_id": "C14b",
-      "is_main": false,
+      "id": "C14-contractions",
       "informal_statement": "Let M be uniform\nof rank r ≥ 4 on n ≥ r+2 elements. If M/h is cyclic for every h, then M is\ncyclic.",
       "lean_theorem": "RoudneffConjectureDim.glue_contractions",
       "lean_statement_sha256": "9a91e7cc440a639c2acfb486d980a4dfb5bae67e939b312602671fabb7966b23",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "At rank at least four the universal contraction premise suffices even without the lower bound on corank.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_contractions_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.glue_contractions_witness",
+      "justification": "RoudneffConjectureDim.glue_contractions is this statement for r ≥ 4 on n+1 elements without the lower bound r+2, with RoudneffConjectureDim.contraction at each element."
     },
     {
       "id": "C15",
-      "claim_id": "C15",
-      "is_main": false,
       "informal_statement": "Let r ≥ 3, n ≥ r+1, let Z be an r-subset of\n{1,…,n} and p ∈ {±}^Z. Then there is a complete tope T of A_r(n) such that T, or\nT^e for some e, restricts to p on Z.",
       "lean_theorem": "RoudneffConjectureDim.pattern_extends",
       "lean_statement_sha256": "26fc0480890e57c3ec0f73fdcc7547820d4cc151efd2d6868dbfefbf6c531c9d",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "An injection lists Z and the nonzero signs on its indices are arbitrary. A complete tope or one flip realizes them. The proof also covers n = r.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.pattern_extends_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.pattern_extends_witness",
+      "justification": "RoudneffConjectureDim.pattern_extends assumes that χ is + on every increasing tuple, which is A_r(n). The injective map z lists the r-subset and p is any pattern of nonzero signs on it. The case n = r is included as well."
     },
     {
-      "id": "R1",
-      "claim_id": "R1",
-      "is_main": false,
+      "id": "S1",
       "informal_statement": "Determinant signs of spanning real vectors form a chirotope",
       "lean_theorem": "RoudneffConjectureDim.signs_chirotope",
       "lean_statement_sha256": "0a138efb70ad7ef2f607021549ed430407f6d45fee052c29b33a43f3f5e8cd2c",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "A nonzero maximal determinant expresses spanning. The resulting sign map satisfies all three chirotope axioms.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.signs_chirotope_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.signs_chirotope_witness",
+      "justification": "RoudneffConjectureDim.signs_chirotope proves RoudneffConjectureDim.Chirotope for the determinant signs of real vectors as soon as some r of them have nonzero determinant, which is spanning."
     },
     {
-      "id": "R2",
-      "claim_id": "R2",
-      "is_main": false,
-      "informal_statement": "Determinant signs of spanning real vectors form a chirotope, and\nits topes are the sign vectors of points off all the hyperplanes.",
+      "id": "S2",
+      "informal_statement": "For real vectors spanning the space, a sign vector is a tope exactly when it is the sign vector of a point on none of the hyperplanes.",
       "lean_theorem": "RoudneffConjectureDim.tope_iff_point",
       "lean_statement_sha256": "6187cce98fa6b7be9e1ce61ecbcdfbc68969fe55f7a1ee1b70051ae1493df941",
       "fidelity": "exact",
       "counts_as_lean": true,
+      "is_main": false,
       "witness_coverage": "required",
-      "justification": "With the same spanning premise, a tope is precisely a full sign assignment realized by one vector. Nonzero entries exclude every hyperplane.",
-      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.tope_iff_point_witness"
+      "nonvacuous_witness": "RoudneffConjectureDim.Sanity.tope_iff_point_witness",
+      "justification": "RoudneffConjectureDim.tope_iff_point is an equivalence for spanning vectors: a sign vector is a tope if and only if it has no zero entry and is the vector of signs of the n linear forms at some real point."
     }
   ],
   "footgun_signoffs": [
     {
       "declaration": "RoudneffConjectureDim.cellBound",
       "kind": "nat_truncating_sub",
-      "justification": "The stated uses have d ≥ 1 and n ≥ d+1. Thus n−d−1, n−1 and d−1 are exact. The finite range ends before d−1."
+      "justification": "The definition assumes nothing about d and n, and its differences are cut off at 0 when n < d+1 or d = 0. Wherever a compared theorem evaluates it, the hypotheses there give d ≥ 1 and n ≥ d+1, so n-d, d-1, n-d-1 and n-1 are ordinary differences."
     },
     {
       "declaration": "RoudneffConjectureDim.cellBound_large",
       "kind": "nat_truncating_sub",
-      "justification": "The hypotheses d ≥ 1 and n ≥ 2d+1 ensure exact subtraction. At d = 1 the empty sum is intentional."
+      "justification": "The hypotheses d ≥ 1 and n ≥ 2d+1 make d-1 and n-1 ordinary differences."
     },
     {
       "declaration": "RoudneffConjectureDim.cellBound_pascal",
       "kind": "nat_truncating_sub",
-      "justification": "The hypothesis d ≥ 3 protects both dimension shifts. The k = 0 branch returns zero for the negative lower binomial index, and k−1 is exact otherwise."
+      "justification": "The hypothesis d ≥ 3 makes d-1 and d-2 ordinary differences, and k-1 occurs only in the branch k ≠ 0."
     },
     {
       "declaration": "RoudneffConjectureDim.completeCells",
       "kind": "division_operator",
-      "justification": "On a nonempty ground set negation freely pairs full complete topes, as in even_complete. All claimed cell counts use this range. The empty case has the documented floor convention."
+      "justification": "Division by 2 rounds down. By RoudneffConjectureDim.even_complete the number of complete topes is even on a nonempty ground set, so the quotient is exact there. On the empty ground set the value is rounded, as the docstring says."
     },
     {
       "declaration": "RoudneffConjectureDim.completeCells",
       "kind": "junk_value_api",
-      "justification": "Complete assignments form a subtype of a finite function space on Fin n with three possible signs. Nat.card therefore computes a finite cardinal."
+      "justification": "Nat.card would be 0 for an infinite type. The type counted consists of maps from a finite set to SignType, which is finite, so the value is the true number."
     },
     {
       "declaration": "RoudneffConjectureDim.contractionRank",
       "kind": "nat_truncating_sub",
-      "justification": "A basis containing h has a position, forcing positive rank before subtracting one. For a loop the rank stays unchanged."
+      "justification": "The branch r-1 is taken only when some tuple of length r has an entry equal to h, so r ≥ 1 there and the difference is ordinary."
     },
     {
       "declaration": "RoudneffConjectureDim.cyclic_order",
       "kind": "nat_truncating_sub",
-      "justification": "The syntactic warning concerns k−i. Both indices belong to Fin (n+1), where modular subtraction gives the reflected order without natural truncation."
+      "justification": "The flagged difference k-i is between elements of Fin (n+1), not between natural numbers, so nothing is cut off."
     },
     {
       "declaration": "RoudneffConjectureDim.cyclic_order",
       "kind": "truncating_sub",
-      "justification": "The elaborated reflection uses subtraction in Fin (n+1), so k−i wraps modulo the size of the cycle as required."
+      "justification": "Subtraction in Fin (n+1) is taken modulo n+1. That is what a reflection of a cyclic order on n+1 places needs, and the informal claim ledger says that addition there is modulo n+1."
     },
     {
       "declaration": "RoudneffConjectureDim.deletionRank",
       "kind": "nat_truncating_sub",
-      "justification": "A rank-zero chirotope has a nonzero empty basis avoiding h. Only positive rank can take the coloop branch r−1."
+      "justification": "The branch r-1 cuts off only for r = 0, and there only if the map is zero, which RoudneffConjectureDim.Chirotope excludes. For r ≥ 1 the difference is ordinary."
     },
     {
       "declaration": "RoudneffConjectureDim.dimension_five",
       "kind": "nat_truncating_sub",
-      "justification": "The lower bound n ≥ 11 makes n−1 exact in each of the four-term bound and its equality case."
+      "justification": "The hypothesis n ≥ 11 makes n-1 an ordinary difference."
     },
     {
       "declaration": "RoudneffConjectureDim.doubleCells",
       "kind": "division_operator",
-      "justification": "At least one label remains in recursion. Negation exchanges the two extension signs and pairs the admissible full assignments freely. The singleton original ground set is excluded."
+      "justification": "Division by 2 rounds down. The counted topes come in opposite pairs when the minor has at least one element, which RoudneffConjectureDim.recursion assumes, so the quotient is exact there. The docstring states the rounding."
     },
     {
       "declaration": "RoudneffConjectureDim.doubleCells",
       "kind": "junk_value_api",
-      "justification": "The deletion sign assignments form a finite function space. Requiring deletion completeness and both extensions gives a finite subtype, so Nat.card is its actual size."
+      "justification": "The type counted consists of maps from a finite set to SignType, which is finite, so Nat.card is the true number."
     },
     {
       "declaration": "RoudneffConjectureDim.noncyclic_step",
       "kind": "nat_truncating_sub",
-      "justification": "The hypothesis d ≥ 3 makes d−1 exact. Adding that loss to the count avoids subtracting it from the bound in naturals."
+      "justification": "The hypothesis d ≥ 3 makes d-1 an ordinary difference, and the bound itself is written as a sum."
     },
     {
       "declaration": "RoudneffConjectureDim.theorem_B",
       "kind": "nat_truncating_sub",
-      "justification": "Since d ≥ 3, the smaller dimension d−1 is at least two and its rank d−1+1 is exactly d."
+      "justification": "The hypothesis d ≥ 3 makes d-1 an ordinary difference, so d-1+1 is d and the first assumption concerns rank d."
     }
   ],
   "external_hypotheses": [],

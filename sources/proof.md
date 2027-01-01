@@ -58,10 +58,9 @@ Facts used (reference [B]: Björner, Las Vergnas, Sturmfels, White, Ziegler,
 
 ## 1. The recursion
 
-**Lemma 1.** Let M be uniform on a set E of at least two elements and let h ∈
-E. Let two(h) be the number of pairs ±T
-of complete topes T of M\h for which both extensions (T,+), (T,−) are complete
-in M. Then
+**Lemma 1.** Let M be uniform of rank r ≥ 2 and h ∈ E. Let two(h) be the number
+of pairs ±T of complete topes T of M\h for which both extensions (T,+), (T,−)
+are complete in M. Then
 
     κ(M) ≤ κ(M\h) + two(h)   and   two(h) ≤ κ(M/h).
 

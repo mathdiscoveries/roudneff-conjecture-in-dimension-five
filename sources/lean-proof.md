@@ -22,8 +22,9 @@ and the deletion has rank r−1 and the same table as the contraction.
 
 ## 2. Recursion
 
-The compared theorem `recursion` is Lemma 1 with both of its inequalities, for
-any element h of a uniform oriented matroid on at least two elements.
+The compared theorem `recursion` contains Lemma 1 with both of its inequalities.
+It holds for any element h of a uniform oriented matroid of any rank on at least
+two elements, while Lemma 1 assumes rank r ≥ 2, which implies two elements.
 Its proof (`double_bounds`) is the one in `proof.md`, carried out
 directly on sign vectors. The minors are defined for every element
 (`deletion`, `contraction`). If h is a coloop, M\h has rank r−1 and its
@@ -31,8 +32,11 @@ chirotope is x ↦ χ(x,h). If h is a loop, M/h has rank r and is the restrictio
 χ. A circuit of a minor is compared with a circuit of M that may contain h
 (`last_test`). If (T,s) is complete in M, then T is complete in M\h
 (`complete_deletion`). If (T,+) and (T,−) are both complete in M, then T is
-complete in M/h (`complete_contraction`). Let P and Q be the sets of T whose
-extension by + and by − is complete. The number of complete topes of M is at
+complete in M/h (`complete_contraction`). `proof.md` describes all topes of M\h
+and M/h as restrictions of topes of M. The two inequalities need only the
+implications just stated. The converse, the standard fact that every tope of a
+minor arises in this way, is not needed and is not formalized. Let P and Q be the
+sets of T whose extension by + and by − is complete. The number of complete topes of M is at
 most |P| + |Q| = |P ∪ Q| + |P ∩ Q|, and halving is exact because the complete
 topes of M\h come in opposite pairs (`even_complete`).
 

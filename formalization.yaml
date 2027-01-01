@@ -31,9 +31,9 @@ sources:
   id: "https://arxiv.org/abs/2303.14212"
   type: paper
   location: "arXiv:2303.14212v1; Experimental Mathematics 34, 67-71, doi:10.1080/10586458.2024.2334379"
-  relationship: independently-proves
+  relationship: adapts
   author_endorsement: not-contacted
-  note: "Source of Conjecture 4.4, Question 1.2 and the question on the restriction to n at most 2d+1. It proves the bound in dimension four by a computer enumeration, which is not used here."
+  note: "Source of Conjecture 4.4, Question 1.2 and the question on the restriction to n at most 2d+1. It proves the bound in dimension four by a computer enumeration, which is not used here. theorem_A at d = 4 contains that bound. Section 1 states the cyclic count of Forge and Ramírez Alfonsín, which the written proof uses as (Q6) for d ≥ 2 and n ≥ d+1 and cyclic_count proves there. Proposition 3.1 states Roudneff's reduction. For d ≥ 3, theorem_B is a version of it with the equality case and a further hypothesis in dimension d-1."
 - title: "On k-neighborly reorientations of oriented matroids"
   authors:
   - Rangel Hernández-Ortiz
@@ -42,9 +42,9 @@ sources:
   id: "https://arxiv.org/abs/2306.00414"
   type: paper
   location: "arXiv:2306.00414v2"
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: "Theorem 4.1(c) gives a strict bound in rank six on nine elements. The bound used here is proved in Lean."
+  note: "Lemma 3.15 gives the deletion and contraction inequality for uniform oriented matroids of rank at least three. recursion contains its case of complete cells and uses the same restriction argument, for uniform oriented matroids of any rank on at least two elements. Theorem 4.1(c) gives, by a computer enumeration, a strict bound for noncyclic uniform oriented matroids of rank six on nine elements. finite_bounds proves the bound 98 there by a search in Lean, and cyclic arrangements have 102 complete cells by cyclic_count and dimension_five_small. The enumeration is not used here."
 - title: "New results on k-Roudneff's conjecture"
   authors:
   - Rangel Hernández-Ortiz
@@ -61,18 +61,18 @@ sources:
   id: "https://doi.org/10.1016/0012-365X(91)90375-C"
   type: paper
   location: "Discrete Mathematics 98 (1991), 185-191, doi:10.1016/0012-365X(91)90375-C"
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: "Roudneff proposed the upper bound for n ≥ 2d+1 and reduced it to simple arrangements of size 2d+1 for fixed d ≥ 2, as reported in Proposition 3.1 of arXiv:2303.14212. The Lean proof treats equality as well and takes no result from this paper as a hypothesis."
+  note: "Roudneff proposed the upper bound for n ≥ 2d+1 and reduced it to simple arrangements of size 2d+1 for fixed d ≥ 2, as quoted in Hernández-Ortiz, Knauer, Montejano and Scheucher, Proposition 3.1. The original was not read. For d ≥ 3, theorem_B is a version of this reduction with the equality case in its hypothesis at size 2d+1 and in its conclusion. It also assumes the bound for simple arrangements in dimension d-1 at every size m ≥ 2d+1. The Lean proof treats equality as well and takes no result from this paper as a hypothesis."
 - title: "Sign variation, the Grassmannian, and total positivity"
   authors:
   - Steven N. Karp
   id: "https://arxiv.org/abs/1503.05622"
   type: paper
   location: "arXiv:1503.05622; Journal of Combinatorial Theory, Series A 145 (2017), 308-339, doi:10.1016/j.jcta.2016.08.003"
-  relationship: background
+  relationship: adapts
   author_endorsement: not-contacted
-  note: "Background for the uniform perturbation of an oriented matroid. The perturbation statement used here is proved in Lean."
+  note: "Proposition 3.12 makes every oriented matroid uniform by repeated perturbations, each of which moves a single element and keeps the rank. The library theorem uniform_perturbation uses perturbations of this kind and proves that every chirotope has a uniform chirotope of the same rank that agrees with it wherever it is nonzero and whose topes include all of its topes. It is not a compared theorem."
 - title: "Roudneff's Conjecture for Lawrence Oriented Matroids"
   authors:
   - Luis Pedro Montejano
@@ -99,9 +99,9 @@ sources:
   id: "https://doi.org/10.1006/eujc.2000.0462"
   type: paper
   location: "European Journal of Combinatorics 22 (2001), 307-312, doi:10.1006/eujc.2000.0462"
-  relationship: independently-proves
+  relationship: adapts
   author_endorsement: not-contacted
-  note: "Computes the number of complete cells of cyclic arrangements. The count used here is proved in Lean."
+  note: "Computes the number of complete cells of cyclic arrangements. The written proof uses this count as (Q6) for d ≥ 2 and n ≥ d+1, as quoted in Hernández-Ortiz, Knauer, Montejano and Scheucher, Section 1. The original was not read. In Lean, cyclic_count proves it by an argument of its own."
 - title: Oriented matroids
   authors:
   - Jon Folkman
