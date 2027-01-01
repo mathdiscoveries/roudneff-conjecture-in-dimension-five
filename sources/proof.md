@@ -65,9 +65,18 @@ in M. Then
 
     κ(M) ≤ κ(M\h) + two(h)   and   two(h) ≤ κ(M/h).
 
-*Proof.* The topes of M\h are the restrictions T|_{E∖h} of topes of M. The
+*Proof.* Here n ≥ r ≥ 2. The matroid M\h is uniform of rank min(r, n−1) ≥ 1, and
+M/h is uniform of rank r−1 ≥ 1. So neither minor has a loop, its topes are
+vectors in {±}^{E∖h}, and κ(M\h) and κ(M/h) are defined. (For r = 1 every
+element of M/h would be a loop.)
+
+The topes of M\h are the restrictions T|_{E∖h} of topes of M. The
 topes of M/h are the restrictions T|_{E∖h} for which T and T^h are both topes
-of M. If T is complete in M, then each (T|)^e = (T^e)|, e ≠ h, is a tope of
+of M. Indeed, the covectors of M/h are the restrictions of the covectors of M
+that vanish at h. If U ∈ {±}^{E∖h} and (U,0) is a covector of M, take a cocircuit
+Y of M with Y(h) ≠ 0; then (U,0)∘Y and (U,0)∘(−Y) are the topes (U,±) of M.
+Conversely, eliminating h between two topes (U,+) and (U,−) of M gives the
+covector (U,0). If T is complete in M, then each (T|)^e = (T^e)|, e ≠ h, is a tope of
 M\h, so T| is complete in M\h. This restriction map has fibres of size at most
 2, and two(h) counts the fibres of size 2 up to sign. This gives the first
 inequality. If T and T^h are both complete, then for e ≠ h both T^e and
@@ -237,7 +246,7 @@ Write T(d,n) for the maximum of κ(M) over non-cyclic uniform M of type (d,n).
 
 ### 5.1 The search and why it is exhaustive
 
-Let N be a uniform oriented matroid of rank r on m = n−1 elements, and M a
+Let N be a uniform oriented matroid of rank r ≥ 2 on m = n−1 elements, and M a
 uniform one-element extension, M\h = N. M is determined by N and the signs
 σ(S) = χ_M(S,h), S running over the (r−1)-subsets of E(N). Reorienting h
 replaces σ by −σ, so we fix the sign of one σ(S). Given N, K and t, the search

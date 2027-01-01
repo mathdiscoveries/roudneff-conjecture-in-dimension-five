@@ -1339,10 +1339,10 @@
     },
     {
       "path": "sources/proof.md",
-      "source_sha256": "1ec902fa884f56d56479d6fb4799e47b0284e51341d2ea07863d501b5178a5b6",
-      "source_lines": 409,
-      "reader_sha256": "dd8107e2122e057e01ff913b0508b8d930007ce871106a0ee981a4755f786296",
-      "reader_lines": 411,
+      "source_sha256": "518e4a67df704a17036156f8503ae45b4901c8f13a945fbcdfa05107bafd4caf",
+      "source_lines": 418,
+      "reader_sha256": "3eb1ca8a3f6b8e055b44c81e98ea094f6e392c44507a7768c1cddecad32db4f2",
+      "reader_lines": 420,
       "summary": "standalone reader metadata export"
     }
   ]
